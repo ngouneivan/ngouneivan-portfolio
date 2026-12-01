@@ -1,6 +1,49 @@
 {
   "projects": [
     {
+      "id": "docker-zero-trust-lab",
+      "titre": "Lab Zero Trust — Réseau cloud simulé avec Docker (IDS/IPS, autoscaling, console web)",
+      "date": "2026",
+      "type": "Cybersécurité / Cloud",
+      "pourquoi": "Comprendre concrètement la segmentation d’un réseau cloud et le Zero Trust en reconstruisant un VPC complet sur un seul PC : le voir fonctionner, l’attaquer, le casser et le dépanner, sans compte cloud.",
+      "descriptionCourte": "Simulation Docker d’un VPC à 4 zones : Security Groups, NACL, Flow Logs, IDS/IPS Suricata avec bannissement Fail2ban, autoscaling HAProxy et console web de pilotage.",
+      "descriptionLongue": "Reconstruction d’un réseau cloud avec Docker Compose et iptables : quatre zones (publique, applicative, données, administration), un routeur qui joue l’Internet Gateway et la NAT Gateway, des Network ACL stateless par zone, des Security Groups stateful par machine et des Flow Logs. Un IDS/IPS Suricata branché en ligne coupe les attaques applicatives et Fail2ban bannit les attaquants selon la gravité (alertes dans EveBox). Un répartiteur HAProxy et un autoscaler ajoutent ou retirent des pods web selon la charge. Conteneurs durcis (moindre privilège), module Podman rootless, et console web qui pilote les tests, les attaques, la montée en charge, le dépannage et l’automatisation.",
+      "resultats": [
+        "39 tests de flux automatisés, chaque refus prouvé par les Flow Logs",
+        "5 attaques rejouables : scan, injection SQL, SSH, base de données, mouvement latéral",
+        "Injection SQL coupée par l’IPS et attaquant banni automatiquement",
+        "Autoscaling de 1 à 5 pods : les erreurs 503 disparaissent en quelques secondes",
+        "Console web : diagnostic, pannes guidées, parcours complet et surveillance continue",
+        "Conteneurs sans privilèges et module Podman rootless"
+      ],
+      "technologies": [
+        "Docker",
+        "iptables",
+        "Suricata",
+        "Fail2ban",
+        "HAProxy",
+        "Podman",
+        "Bash",
+        "Python"
+      ],
+      "competences": [
+        "Segmentation réseau",
+        "Zero Trust",
+        "Détection d’intrusion",
+        "Autoscaling",
+        "Durcissement",
+        "Cloud Networking"
+      ],
+      "image": "docker-zero-trust-lab.png",
+      "images": [
+        "docker-zero-trust-lab.png",
+        "docker-zero-trust-lab_2.png",
+        "docker-zero-trust-lab_3.png",
+        "docker-zero-trust-lab_4.png"
+      ],
+      "lien": "https://github.com/ngouneivan/docker-zero-trust-lab"
+    },
+    {
       "id": "laps",
       "titre": "Migration vers Windows LAPS",
       "date": "2025",

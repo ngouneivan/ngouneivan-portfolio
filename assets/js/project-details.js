@@ -67,6 +67,12 @@ fetch("assets/data/projects.json")
                 ${project.competences.map(c => `<span class="tag">${c}</span>`).join("")}
             </div>
 
+            ${project.lien ? `
+                <p class="fade-in mt-3">
+                    <a class="btn btn-primary" href="${project.lien}" target="_blank" rel="noopener">Voir le code sur GitHub</a>
+                </p>
+            ` : ""}
+
             ${images.length > 1 ? `
                 <h2 class="fade-in">Galerie</h2>
                 <div class="project-gallery fade-in">
