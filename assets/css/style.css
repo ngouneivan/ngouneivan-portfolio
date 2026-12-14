@@ -621,6 +621,16 @@ header.scrolled {
   color: var(--color-primary-light);
 }
 
+.project-card-context {
+  width: fit-content;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-accent);
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
 /* Glow directionnel */
 .project-card::before {
   content: "";
@@ -2244,6 +2254,391 @@ main {
   .project-card:hover .project-image {
     transform: none;
   }
+}
+
+/* Études de cas et fiches projet */
+.case-study-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 1.15rem;
+  margin-top: 2rem;
+}
+
+.case-study-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background:
+    linear-gradient(145deg, rgba(88, 166, 255, 0.06), transparent 48%),
+    var(--color-card-strong);
+  box-shadow: var(--shadow-soft);
+  animation: card-enter 0.5s both;
+  animation-delay: calc(min(var(--card-order, 0), 2) * 80ms);
+  transition: transform var(--transition-normal), border-color var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.case-study-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(88, 166, 255, 0.42);
+  box-shadow: var(--shadow-strong);
+}
+
+.case-study-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg-alt);
+}
+
+.case-study-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.1rem, 2vw, 1.5rem);
+}
+
+.case-study-eyebrow,
+.case-study-result > span {
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.case-study-context,
+.project-context {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  margin: 0.65rem 0 0.8rem;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: rgba(88, 166, 255, 0.08);
+  color: var(--color-primary-light);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.case-study-card h3 {
+  margin-bottom: 0.7rem;
+  font-size: 1.3rem;
+  letter-spacing: -0.025em;
+}
+
+.case-study-description {
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.case-study-contribution {
+  margin-top: 1rem;
+  color: var(--color-text-muted);
+  font-size: 0.84rem;
+  line-height: 1.65;
+}
+
+.case-study-contribution strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--color-text);
+}
+
+.architecture-flow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  width: 100%;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: architecture-step;
+}
+
+.architecture-flow li {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 3.25rem;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.7rem;
+  background: rgba(88, 166, 255, 0.045);
+  color: var(--color-text-muted);
+  font-size: 0.76rem;
+  line-height: 1.45;
+  counter-increment: architecture-step;
+}
+
+.architecture-flow li::before {
+  content: counter(architecture-step, decimal-leading-zero);
+  flex: 0 0 auto;
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+}
+
+.case-study-result {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  color: var(--color-text);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.case-study-result strong {
+  font-weight: 600;
+}
+
+.case-study-actions {
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.85rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.case-study-actions .text-link {
+  margin-top: 0;
+}
+
+.project-details-container {
+  max-width: 960px;
+}
+
+.project-detail-header {
+  margin-bottom: 2.5rem;
+}
+
+.project-detail-title {
+  max-width: 850px;
+  font-size: clamp(2rem, 5vw, 3.3rem);
+  letter-spacing: -0.04em;
+}
+
+.project-detail-header .project-date {
+  margin-top: 0.8rem;
+  font-size: 0.9rem;
+}
+
+.project-image-trigger {
+  display: block;
+  width: 100%;
+  margin-top: 1.5rem;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-bg-alt);
+  cursor: zoom-in;
+}
+
+.project-image-trigger:disabled {
+  cursor: default;
+}
+
+.project-image-large {
+  width: 100%;
+  max-height: 520px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin: 0;
+  border: 0;
+  border-radius: inherit;
+  transition: transform 0.35s ease;
+}
+
+.project-image-trigger:not(:disabled):hover .project-image-large {
+  transform: scale(1.015);
+}
+
+.project-detail-content {
+  display: grid;
+  gap: 1rem;
+}
+
+.project-detail-section {
+  padding: clamp(1.1rem, 3vw, 1.65rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+  box-shadow: var(--shadow-soft);
+}
+
+.project-detail-heading {
+  margin-bottom: 0.7rem;
+  color: var(--color-primary-light);
+  font-size: 1.16rem;
+}
+
+.project-detail-section > p {
+  max-width: 78ch;
+  line-height: 1.8;
+}
+
+.project-detail-section .architecture-flow {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 0;
+}
+
+.project-detail-section .architecture-flow li {
+  min-height: 4.25rem;
+}
+
+.project-outcomes {
+  display: grid;
+  gap: 0.65rem;
+  padding-left: 1.2rem;
+  color: var(--color-text-muted);
+}
+
+.project-outcomes li {
+  padding-left: 0.2rem;
+  line-height: 1.65;
+}
+
+.project-detail-tags {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-detail-tags .tag {
+  display: inline-block;
+  color: var(--color-text);
+}
+
+.project-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+}
+
+.project-load-status {
+  color: var(--color-text-muted);
+}
+
+.project-gallery {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.8rem;
+  margin-top: 0;
+}
+
+.gallery-thumb {
+  display: block;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-alt);
+}
+
+.gallery-thumb img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  transition: transform var(--transition-normal);
+}
+
+.gallery-thumb:hover img {
+  transform: scale(1.04);
+}
+
+.lightbox[hidden] {
+  display: none !important;
+}
+
+.lightbox-close[hidden],
+.lightbox-nav[hidden] {
+  display: none;
+}
+
+.lightbox-close,
+.lightbox-nav {
+  display: grid;
+  place-items: center;
+  min-width: 2.8rem;
+  min-height: 2.8rem;
+  border: 1px solid rgba(255,255,255,0.28);
+  border-radius: 50%;
+  background: rgba(15, 20, 28, 0.82);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.lightbox-close {
+  line-height: 1;
+}
+
+.lightbox-nav {
+  line-height: 1;
+}
+
+.lightbox-close:focus-visible,
+.lightbox-nav:focus-visible {
+  outline-color: #fff;
+}
+
+:root[data-theme="light"] .case-study-card {
+  background:
+    linear-gradient(145deg, rgba(21, 94, 239, 0.045), transparent 48%),
+    var(--color-card-strong);
+}
+
+:root[data-theme="light"] .architecture-flow li {
+  background: rgba(21, 94, 239, 0.045);
+}
+
+@media (max-width: 960px) {
+  .case-study-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-detail-section .architecture-flow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .case-study-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-detail-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .lightbox-close {
+    top: 0.85rem;
+    right: 0.85rem;
+  }
+
+  .lightbox-nav {
+    top: auto;
+    bottom: 1rem;
+    transform: none;
+  }
+
+  #lightbox-prev { left: calc(50% - 3.5rem); }
+  #lightbox-next { right: calc(50% - 3.5rem); }
 }
 
 /* ============================================================

@@ -34,6 +34,14 @@
         "Durcissement",
         "Cloud Networking"
       ],
+      "contexte": "Laboratoire personnel · environnement Docker local",
+      "contribution": "Conception du lab et intégration des briques de segmentation, de détection et d’autoscaling.",
+      "architecture": [
+        "4 zones réseau isolées",
+        "ACL réseau + Security Groups",
+        "Suricata, Fail2ban et Flow Logs",
+        "HAProxy et autoscaling"
+      ],
       "image": "docker-zero-trust-lab.png",
       "images": [
         "docker-zero-trust-lab.png",
@@ -54,11 +62,20 @@
       "resultats": [
         "Sécurité renforcée grâce au chiffrement natif des secrets",
         "Suppression de l'ancien agent client",
-        "Conformité ANSSI atteinte",
+        "Accès aux secrets encadré par un modèle RBAC strict",
         "Gestion centralisée et automatisée des mots de passe locaux"
       ],
       "technologies": ["Windows Server", "Active Directory", "GPO", "Windows LAPS"],
       "competences": ["PAM", "Sécurité Windows", "Administration AD", "Durcissement"],
+      "contexte": "Expérience en alternance · SCP",
+      "contribution": "Audit de l’existant, configuration des GPO, sécurisation des permissions AD et documentation d’exploitation.",
+      "resultatSelectionne": "Suppression de l'ancien agent client",
+      "architecture": [
+        "Postes Windows",
+        "GPO Windows LAPS",
+        "Rotation des mots de passe locaux",
+        "Secrets chiffrés dans Active Directory · accès RBAC"
+      ],
       "impressions": 2300,
       "image": "laps.png",
       "images": ["laps.png"]
@@ -609,6 +626,14 @@
       ],
       "technologies": ["Microsoft Sentinel", "Azure Arc", "KQL", "Terraform", "Logic Apps", "MITRE ATT&CK"],
       "competences": ["Détection d’intrusion", "SIEM", "SOAR", "Azure", "IaC"],
+      "contexte": "Laboratoire Azure · dépôt public",
+      "contribution": "Conception du lab, collecte hybride, règles KQL, incidents et réponse automatisée SOAR.",
+      "architecture": [
+        "Active Directory on-prem · Azure Arc",
+        "Azure Monitor Agent",
+        "Microsoft Sentinel · règles KQL",
+        "Logic App SOAR · réponse automatisée"
+      ],
       "impressions": 2500,
       "image": "sentinel_siem.png",
       "images": ["sentinel_siem_2.png"],

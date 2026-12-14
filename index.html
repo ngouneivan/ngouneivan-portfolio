@@ -8,13 +8,36 @@
     <meta name="theme-color" content="#0d1117">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Ivan Tonfack – Administrateur Systèmes">
-    <meta property="og:description" content="Parcours, compétences et projets d’Ivan Tonfack en administration systèmes, infrastructure et cybersécurité.">
+    <meta property="og:description" content="Administration systèmes, cybersécurité, infrastructure et automatisation : découvrez les projets et le parcours d’Ivan Tonfack.">
     <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Person",
+            "name": "Ivan Tonfack",
+            "jobTitle": "Administrateur systèmes",
+            "worksFor": {
+                "@type": "Organization",
+                "name": "Société du Canal de Provence"
+            },
+            "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Aix-en-Provence",
+                "addressCountry": "FR"
+            },
+            "sameAs": [
+                "https://github.com/ngouneivan",
+                "https://www.linkedin.com/in/ivan-tonfack-ngoune-5232b4245/"
+            ]
+        }
+    </script>
 
     <!-- Styles -->
     <link rel="stylesheet" href="assets/css/style.css">
 
     <!-- Typographies -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 </head>
 
@@ -53,21 +76,21 @@
 
             <div class="hero-content">
                 <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Systèmes · Infrastructure · Automatisation</p>
-                <h1 class="hero-title" id="home-title">Je conçois des infrastructures <span class="text-accent">fiables et sécurisées.</span></h1>
+                <h1 class="hero-title" id="home-title">J’administre, sécurise et automatise <span class="text-accent">des infrastructures systèmes.</span></h1>
                 <p class="hero-subtitle">
-                    Je suis Ivan Tonfack, administrateur systèmes en alternance à la Société du Canal de Provence.
-                    J’aime transformer les défis techniques en solutions concrètes, documentées et durables.
+                    Administrateur systèmes en alternance à la Société du Canal de Provence, je travaille sur les environnements Windows,
+                    l’identité, la virtualisation et l’automatisation. Ici, je présente ce que j’ai conçu, mon rôle et les preuves disponibles.
                 </p>
 
                 <div class="hero-buttons">
-                    <a href="cv.html" class="btn btn-primary">Voir et télécharger mon CV</a>
-                    <a href="projects.html" class="btn btn-ghost">Découvrir mes projets <span aria-hidden="true">↗</span></a>
+                    <a href="projects.html" class="btn btn-primary">Explorer les projets <span aria-hidden="true">↗</span></a>
+                    <a href="cv.html" class="btn btn-ghost">Consulter mon CV</a>
                 </div>
-                <p class="hero-location"><span aria-hidden="true">⌖</span> Aix-en-Provence, France <span class="hero-separator">·</span> Alternance chez SCP</p>
+                <p class="hero-location"><span aria-hidden="true">⌖</span> Aix-en-Provence, France <span class="hero-separator">·</span> Administration systèmes & infrastructures</p>
             </div>
 
             <div class="hero-photo">
-                <img src="assets/img/portraits/ivan.jpeg" alt="Photo de Ivan Tonfack">
+                <img src="assets/img/portraits/ivan.jpeg" alt="Portrait d’Ivan Tonfack" width="360" height="409" fetchpriority="high">
                 <div class="hero-photo-note"><span class="status-dot" aria-hidden="true"></span><span><strong>Administrateur systèmes</strong><small>Infrastructure & cybersécurité</small></span></div>
             </div>
 
@@ -92,9 +115,9 @@
                 </div>
 
                 <div class="section-card stat-card">
-                    <span class="stat-label">COMMUNAUTÉ</span>
-                    <h3 class="code-text" id="linkedin-count">+0</h3>
-                    <p>Impressions LinkedIn</p>
+                    <span class="stat-label">DÉPÔTS ACCESSIBLES</span>
+                    <h3 class="code-text" id="repositories-count">—</h3>
+                    <p>Projets avec un lien GitHub</p>
                 </div>
 
                 <div class="section-card stat-card">
@@ -142,10 +165,10 @@
     <section class="section featured-projects" aria-labelledby="featured-title">
         <div class="container">
             <p class="eyebrow">SÉLECTION DE PROJETS</p>
-            <h2 class="section-title" id="featured-title">Des problèmes réels, des réponses techniques.</h2>
-            <p class="section-subtitle">Quelques réalisations autour de la sécurité, de la haute disponibilité et de l’automatisation.</p>
+            <h2 class="section-title" id="featured-title">Des réalisations, expliquées de bout en bout.</h2>
+            <p class="section-subtitle">Contexte, contribution, architecture et résultats : découvre les choix derrière chaque projet.</p>
 
-            <div id="latest-projects" class="projects-grid"></div>
+            <div id="latest-projects" class="case-study-grid" data-featured-projects="docker-zero-trust-lab,sentinel-siem,laps" aria-live="polite"></div>
 
             <div class="center mt-4">
                 <a href="projects.html" class="btn btn-primary">Voir tous les projets</a>

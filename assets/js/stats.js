@@ -1,77 +1,54 @@
-/* ============================================================
-   STATS.JS — VERSION FINALE PREMIUM
-   Gestion dynamique et animée des compteurs de la page d'accueil
-   ============================================================ */
+const homeStats = {
+  projects: document.getElementById("projects-count"),
+  scripts: document.getElementById("scripts-count"),
+  repositories: document.getElementById("repositories-count")
+};
 
-/* ------------------------------------------------------------
-   1) Récupération du nombre total de scripts
-   ------------------------------------------------------------ */
-async function getScriptsCount() {
-    try {
-        const response = await fetch("assets/data/scripts.json");
-        if (!response.ok) throw new Error("Impossible de charger scripts.json");
+function animateCount(element, value) {
+  if (!element) return;
 
-        const data = await response.json();
-        return data.scripts.length;
-    } catch (error) {
-        console.error("Erreur lors du chargement des scripts :", error);
-        return 0;
-    }
+  const formatter = new Intl.NumberFormat("fr-FR");
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    element.textContent = formatter.format(value);
+    return;
+  }
+
+  const duration = 650;
+  const start = performance.now();
+  const update = now => {
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - (1 - progress) ** 3;
+    element.textContent = formatter.format(Math.round(value * eased));
+    if (progress < 1) requestAnimationFrame(update);
+  };
+  requestAnimationFrame(update);
 }
 
-/* ------------------------------------------------------------
-   2) Récupération du nombre total de projets
-   ------------------------------------------------------------ */
-async function getProjectsCount() {
-    try {
-        const response = await fetch("assets/data/projects.json");
-        if (!response.ok) throw new Error("Impossible de charger projects.json");
+if (Object.values(homeStats).some(Boolean)) {
+  Promise.all([
+    fetch("assets/data/projects.json").then(response => {
+      if (!response.ok) throw new Error(`Chargement des projets impossible (${response.status})`);
+      return response.json();
+    }),
+    fetch("assets/data/scripts.json").then(response => {
+      if (!response.ok) throw new Error(`Chargement des scripts impossible (${response.status})`);
+      return response.json();
+    })
+  ])
+    .then(([projectData, scriptData]) => {
+      if (!Array.isArray(projectData.projects) || !Array.isArray(scriptData.scripts)) {
+        throw new Error("Les fichiers de données n’ont pas le format attendu.");
+      }
 
-        const data = await response.json();
-        return data.projects.length;
-    } catch (error) {
-        console.error("Erreur lors du chargement des projets :", error);
-        return 0;
-    }
+      animateCount(homeStats.projects, projectData.projects.length);
+      animateCount(homeStats.scripts, scriptData.scripts.length);
+      animateCount(homeStats.repositories, projectData.projects.filter(project => project.lien).length);
+    })
+    .catch(error => {
+      console.error("Erreur lors du chargement des indicateurs :", error);
+      Object.values(homeStats).filter(Boolean).forEach(element => {
+        element.textContent = "—";
+        element.setAttribute("aria-label", "Indicateur indisponible");
+      });
+    });
 }
-
-/* ------------------------------------------------------------
-   3) Animation premium des compteurs
-   ------------------------------------------------------------ */
-function animateCounter(element, target, duration = 900) {
-    if (!element) return;
-
-    let start = 0;
-    const increment = Math.ceil(target / (duration / 16)); // 60 FPS approx.
-
-    const interval = setInterval(() => {
-        start += increment;
-        if (start >= target) {
-            start = target;
-            clearInterval(interval);
-        }
-        element.textContent = `+${start}`;
-    }, 16);
-}
-
-/* ------------------------------------------------------------
-   4) Mise à jour des compteurs de la page d'accueil
-   ------------------------------------------------------------ */
-async function updateHomeStats() {
-    const scriptsCountElement = document.getElementById("scripts-count");
-    const projectsCountElement = document.getElementById("projects-count");
-    const linkedinCountElement = document.getElementById("linkedin-count");
-
-    const scriptsCount = await getScriptsCount();
-    const projectsCount = await getProjectsCount();
-
-    if (scriptsCountElement) animateCounter(scriptsCountElement, scriptsCount);
-    if (projectsCountElement) animateCounter(projectsCountElement, projectsCount);
-
-    if (linkedinCountElement) linkedinCountElement.textContent = "+19 250";
-}
-
-/* ------------------------------------------------------------
-   5) Exécution automatique au chargement
-   ------------------------------------------------------------ */
-document.addEventListener("DOMContentLoaded", updateHomeStats);

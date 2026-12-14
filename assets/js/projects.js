@@ -32,6 +32,7 @@ fetch("assets/data/projects.json")
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
       .toLocaleLowerCase("fr");
+    const projectImagePath = filename => `assets/img/${String(filename).split("/").map(encodeURIComponent).join("/")}`;
     const categories = [...new Set(sorted.map(project => project.type).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
     categories.forEach(category => {
       const option = document.createElement("option");
@@ -49,7 +50,7 @@ fetch("assets/data/projects.json")
 
       const image = document.createElement("img");
       image.className = "project-image";
-      image.src = project.image ? `assets/img/${project.image}` : "assets/img/default.jpg";
+      image.src = project.image ? projectImagePath(project.image) : "assets/img/default.jpg";
       image.alt = `Illustration du projet ${project.titre}`;
       image.loading = "lazy";
       image.decoding = "async";
@@ -57,6 +58,12 @@ fetch("assets/data/projects.json")
       const badge = document.createElement("span");
       badge.className = "project-type-badge";
       badge.textContent = project.type || "Projet";
+
+      const context = project.contexte ? document.createElement("p") : null;
+      if (context) {
+        context.className = "project-card-context";
+        context.textContent = project.contexte;
+      }
 
       const header = document.createElement("div");
       header.className = "project-header";
@@ -80,12 +87,18 @@ fetch("assets/data/projects.json")
         tags.append(tag);
       });
 
-      card.append(image, badge, header, description, tags);
+      card.append(image, badge);
+      if (context) card.append(context);
+      card.append(header, description, tags);
       card.dataset.search = [
         project.titre,
         project.type,
+        project.contexte,
+        project.contribution,
         project.descriptionCourte,
-        ...(project.technologies || [])
+        ...(project.resultats || []),
+        ...(project.technologies || []),
+        ...(project.architecture || [])
       ].join(" ");
       card.dataset.search = normalizeText(card.dataset.search);
       container.append(card);
