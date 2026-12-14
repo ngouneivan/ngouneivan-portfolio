@@ -1,6 +1,49 @@
 {
   "projects": [
     {
+      "id": "docker-zero-trust-lab",
+      "titre": "Lab Zero Trust — Réseau cloud simulé avec Docker (IDS/IPS, autoscaling, console web)",
+      "date": "2026",
+      "type": "Cybersécurité / Cloud",
+      "pourquoi": "Comprendre concrètement la segmentation d’un réseau cloud et le Zero Trust en reconstruisant un VPC complet sur un seul PC : le voir fonctionner, l’attaquer, le casser et le dépanner, sans compte cloud.",
+      "descriptionCourte": "Simulation Docker d’un VPC à 4 zones : Security Groups, NACL, Flow Logs, IDS/IPS Suricata avec bannissement Fail2ban, autoscaling HAProxy et console web de pilotage.",
+      "descriptionLongue": "Reconstruction d’un réseau cloud avec Docker Compose et iptables : quatre zones (publique, applicative, données, administration), un routeur qui joue l’Internet Gateway et la NAT Gateway, des Network ACL stateless par zone, des Security Groups stateful par machine et des Flow Logs. Un IDS/IPS Suricata branché en ligne coupe les attaques applicatives et Fail2ban bannit les attaquants selon la gravité (alertes dans EveBox). Un répartiteur HAProxy et un autoscaler ajoutent ou retirent des pods web selon la charge. Conteneurs durcis (moindre privilège), module Podman rootless, et console web qui pilote les tests, les attaques, la montée en charge, le dépannage et l’automatisation.",
+      "resultats": [
+        "39 tests de flux automatisés, chaque refus prouvé par les Flow Logs",
+        "5 attaques rejouables : scan, injection SQL, SSH, base de données, mouvement latéral",
+        "Injection SQL coupée par l’IPS et attaquant banni automatiquement",
+        "Autoscaling de 1 à 5 pods : les erreurs 503 disparaissent en quelques secondes",
+        "Console web : diagnostic, pannes guidées, parcours complet et surveillance continue",
+        "Conteneurs sans privilèges et module Podman rootless"
+      ],
+      "technologies": [
+        "Docker",
+        "iptables",
+        "Suricata",
+        "Fail2ban",
+        "HAProxy",
+        "Podman",
+        "Bash",
+        "Python"
+      ],
+      "competences": [
+        "Segmentation réseau",
+        "Zero Trust",
+        "Détection d’intrusion",
+        "Autoscaling",
+        "Durcissement",
+        "Cloud Networking"
+      ],
+      "image": "docker-zero-trust-lab.png",
+      "images": [
+        "docker-zero-trust-lab.png",
+        "docker-zero-trust-lab_2.png",
+        "docker-zero-trust-lab_3.png",
+        "docker-zero-trust-lab_4.png"
+      ],
+      "lien": "https://github.com/ngouneivan/docker-zero-trust-lab"
+    },
+    {
       "id": "laps",
       "titre": "Migration vers Windows LAPS",
       "date": "2025",
@@ -20,6 +63,28 @@
       "image": "laps.png",
       "images": ["laps.png"]
     },
+
+    {
+      "id": "veeam-321",
+      "titre": "Stratégie de sauvegarde hybride 3-2-1 avec Veeam & Cloud Immutability",
+      "date": "2025",
+      "type": "Backup & Cyber-Résilience",
+      "pourquoi": "Mettre en place une stratégie de sauvegarde robuste face aux ransomwares en combinant stockage local, cloud et immuabilité.",
+      "descriptionCourte": "Déploiement d’une stratégie 3-2-1 avec Veeam : sauvegarde AD, stockage local, externalisation AWS S3 immuable et tests de restauration.",
+      "descriptionLongue": "Dans le cadre de mon Master MICSI, j’ai conçu une stratégie de sauvegarde hybride basée sur la règle 3-2-1. J’ai déployé Veeam Backup & Replication pour protéger un serveur Active Directory avec sauvegarde Application-Aware (VSS). L’architecture combine un stockage local pour les restaurations rapides et un stockage objet AWS S3 configuré en mode immuable pour contrer les ransomwares. J’ai réalisé plusieurs tests de restauration : récupération granulaire d’objets AD, restauration Bare Metal via création d’une nouvelle VM, et File-Level Recovery. Ce projet m’a permis de maîtriser les mécanismes de cyber-résilience, la gestion des conflits BIOS UUID, les limitations de licences Community Edition et la configuration des quotas cloud.",
+      "resultats": [
+        "Stratégie 3-2-1 opérationnelle",
+        "Sauvegarde Application-Aware (VSS) pour AD",
+        "Externalisation sécurisée via AWS S3 immuable",
+        "Tests de restauration granulaire, FLR et Bare Metal",
+        "Architecture hybride locale + cloud"
+      ],
+      "technologies": ["Veeam", "AWS S3", "Windows Server", "VMware", "Stockage Objet", "Immutabilité"],
+      "competences": ["Backup & Recovery", "Cyber-Résilience", "Cloud AWS", "Administration Windows", "Virtualisation"],
+      "impressions": 2200,
+      "image": "veeam321.png",
+      "images": ["veeam321_2.png"]
+  },
 
     {
       "id": "dfs-ha",
@@ -104,7 +169,6 @@
       "image": "autoscale.png",
       "images": ["autoscale2.png"]
     },
-
 
     {
       "id": "wazuh",
@@ -503,6 +567,74 @@
       "impressions": 0,
       "image": "guacamole.png",
       "images": ["guacamole2.png"]
+    },
+
+    
+    {
+      "id": "hybrid-entra-ad",
+      "titre": "Infrastructure Hybride : De Microsoft Entra ID à la Réplication Active Directory (VMware ↔ Azure)",
+      "date": "2026",
+      "type": "Cloud Hybride / Réseau",
+      "pourquoi": "Déployer une architecture hybride moderne combinant identités cloud et annuaire Active Directory pour assurer gouvernance, sécurité et PRA.",
+      "descriptionCourte": "Déploiement d’une architecture hybride complète : Entra ID, AD DS, VPN Site-à-Site, DNS privé et réplication Active Directory.",
+      "descriptionLongue": "Déploiement d'une architecture hybride complète combinant la gestion des identités modernes et la mise en place d'un PRA pour les services d'annuaire. Configuration d'une passerelle RRAS sur VMware, d'une Virtual Network Gateway sur Azure, et établissement d'un tunnel VPN Site-à-Site sécurisé via IPsec/IKEv2. Mise en place d’un DNS privé Azure, jointure d’un Windows Server Azure au domaine, installation AD DS et promotion en contrôleur secondaire. Validation de la réplication via repadmin.",
+      "resultats": [
+        "Tunnel VPN Site-à-Site sécurisé",
+        "Intégration Entra ID ↔ Active Directory",
+        "DNS privé fonctionnel",
+        "Promotion d’un DC secondaire Azure",
+        "Réplication AD validée"
+      ],
+      "technologies": ["Microsoft Entra ID", "Active Directory", "Azure", "RRAS", "IPsec", "DNS"],
+      "competences": ["VPN", "Azure", "AD DS", "Sécurité Réseau", "Cloud Hybride"],
+      "impressions": 2100,
+      "image": "hybrid_azure_ad.png",
+      "images": ["hybrid_azure_ad_2.png"]
+    },
+    
+    {
+      "id": "sentinel-siem",
+      "titre": "SIEM Hybride avec Microsoft Sentinel — Détection & Réponse Automatisée (SOAR)",
+      "date": "2026",
+      "type": "Cybersécurité / Cloud",
+      "pourquoi": "Mettre en place une chaîne de détection complète capable d’analyser les événements on-premises et cloud, et d’automatiser la réponse aux incidents.",
+      "descriptionCourte": "Déploiement d’un SIEM cloud-native avec Microsoft Sentinel : collecte hybride, règles KQL MITRE ATT&CK, incidents automatiques et playbooks SOAR.",
+      "descriptionLongue": "Conception d'un SIEM cloud-native complet avec Microsoft Sentinel. Raccordement d’un contrôleur de domaine on-prem via Azure Arc, collecte des SecurityEvents via Azure Monitor Agent, création de règles KQL mappées MITRE ATT&CK, génération automatique d’incidents enrichis, réponse automatisée via Logic App SOAR, tableau de bord SOC, et déploiement IaC via Terraform.",
+      "resultats": [
+        "Collecte hybride via Azure Arc",
+        "Règles KQL MITRE ATT&CK",
+        "Incidents automatiques enrichis",
+        "Playbook SOAR fonctionnel",
+        "Déploiement IaC via Terraform"
+      ],
+      "technologies": ["Microsoft Sentinel", "Azure Arc", "KQL", "Terraform", "Logic Apps", "MITRE ATT&CK"],
+      "competences": ["Détection d’intrusion", "SIEM", "SOAR", "Azure", "IaC"],
+      "impressions": 2500,
+      "image": "sentinel_siem.png",
+      "images": ["sentinel_siem_2.png"],
+      "lien": "https://github.com/ngouneivan/azure-sentinel-lab"
+    },
+    {
+      "id": "sccm-2022",
+      "titre": "Lab SCCM 2022 — Déploiement complet en environnement virtuel",
+      "date": "2026",
+      "type": "Administration Systèmes / Déploiement",
+      "pourquoi": "Maîtriser l’ensemble des fonctionnalités de SCCM pour la gestion des postes, le déploiement applicatif, l’OSD et les mises à jour.",
+      "descriptionCourte": "Déploiement complet de SCCM 2022 : SQL Server, rôles SCCM, OSD Windows 10, déploiement applicatif, WSUS et reporting SSRS.",
+      "descriptionLongue": "Déploiement d’un lab SCCM complet sous VMware : installation SQL Server 2022, extension du schéma AD, configuration des rôles SCCM (DP, MP, SUP, Reporting Services), installation automatique du client via Client Push, regroupements dynamiques WQL, inventaire matériel/logiciel, déploiement applicatif, configuration WSUS, séquence OSD Windows 10 22H2 via WinPE, intégration SSRS pour reporting.",
+      "resultats": [
+        "Déploiement complet de SCCM 2022",
+        "Client Push automatisé",
+        "Déploiement applicatif",
+        "Séquence OSD Windows 10 22H2",
+        "Reporting SSRS opérationnel"
+      ],
+      "technologies": ["SCCM", "SQL Server", "WSUS", "Windows Server", "VMware", "SSRS"],
+      "competences": ["Active Directory", "Windows Server", "SCCM", "OSD", "Virtualisation"],
+      "impressions": 2300,
+      "image": "sccm2022.png",
+      "images": ["sccm2022_2.png"]
     }
+
   ]
 }
