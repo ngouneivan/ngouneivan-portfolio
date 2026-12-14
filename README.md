@@ -8,13 +8,17 @@ Ce site présente mes compétences, mes projets, mes expériences, ainsi que mes
 ---
 
 ## 🚀 Technologies utilisées
-- HTML5 / CSS3 (Dark Tech Premium UI)
-- JavaScript (GSAP, animations)
+- HTML5 / CSS3 (interface responsive, thèmes clair et sombre, mise en page imprimable)
+- JavaScript natif (filtres dynamiques, interactions accessibles)
 - PowerShell (scripts automatisés)
 - GitHub Pages (hébergement)
 - JSON (structure des projets/scripts)
 
----
+## Fonctionnalités
+- Recherche textuelle et filtre par catégorie sur la page des projets.
+- Bascule thème clair/sombre mémorisée dans le navigateur.
+- CV imprimable depuis `cv.html` : utiliser « Imprimer / enregistrer en PDF » puis choisir l’enregistrement au format PDF.
+- Formulaire de contact statique : il prépare un email dans l’application de messagerie de l’utilisateur. Aucun backend n’est configuré.
 
-## 📂 Structure du projet
+Le portfolio est conçu pour GitHub Pages ; les fonctions qui demandent un serveur (comme l’envoi direct d’un formulaire) nécessitent un service externe ou un backend.
 

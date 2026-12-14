@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Détails du script – Ivan Tonfack</title>
+    <meta name="description" content="Consultez et téléchargez les scripts d’administration système publiés par Ivan Tonfack.">
 
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
@@ -14,9 +15,14 @@
     <div class="container">
         <nav class="nav">
             <div class="logo">IVAN TONFACK</div>
-            <ul class="nav-links">
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Ouvrir le menu" aria-controls="nav-links" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="nav-links">
                 <li><a href="index.html">Accueil</a></li>
-                <li><a href="scripts.html">Scripts</a></li>
+                <li><a href="projects.html">Projets</a></li>
+                <li><a href="scripts.html" class="active">Scripts</a></li>
+                <li><a href="contact.html">Contact</a></li>
             </ul>
         </nav>
     </div>
@@ -47,6 +53,13 @@
     </div>
 </section>
 
+<footer class="section">
+    <div class="container">
+        <p class="text-muted">© 2026 – Portfolio d’Ivan Tonfack. Tous droits réservés.</p>
+    </div>
+</footer>
+
 <script src="assets/js/scripts.js"></script>
+<script src="assets/js/main.js"></script>
 </body>
 </html>

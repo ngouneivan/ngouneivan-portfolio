@@ -29,6 +29,10 @@ fetch("assets/data/projects.json")
             return;
         }
 
+        document.title = `${project.titre} – Projets d’Ivan Tonfack`;
+        const descriptionMeta = document.querySelector('meta[name="description"]');
+        if (descriptionMeta) descriptionMeta.content = project.descriptionCourte;
+
         /* Gestion multi-images */
         const images = project.images || [project.image];
         const mainImage = images[0] ? `assets/img/${images[0]}` : "assets/img/default.jpg";

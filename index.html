@@ -4,6 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ivan Tonfack – Administrateur Systèmes</title>
+    <meta name="description" content="Découvrez le parcours, les compétences et les projets d’Ivan Tonfack, administrateur systèmes en alternance à la Société du Canal de Provence.">
+    <meta name="theme-color" content="#0d1117">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Ivan Tonfack – Administrateur Systèmes">
+    <meta property="og:description" content="Parcours, compétences et projets d’Ivan Tonfack en administration systèmes, infrastructure et cybersécurité.">
+    <meta name="twitter:card" content="summary_large_image">
 
     <!-- Styles -->
     <link rel="stylesheet" href="assets/css/style.css">
@@ -22,9 +28,9 @@
             <nav class="nav">
                 <div class="logo">IVAN TONFACK</div>
 
-                <div class="nav-toggle" id="nav-toggle">
+                <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Ouvrir le menu" aria-controls="nav-links" aria-expanded="false">
                     <span></span><span></span><span></span>
-                </div>
+                </button>
 
                 <ul class="nav-links" id="nav-links">
                     <li><a href="index.html" class="active">Accueil</a></li>
@@ -41,23 +47,28 @@
     <!-- ===========================
          HERO SECTION
     ============================ -->
-    <section class="section hero">
+    <main id="main-content">
+    <section class="section hero" aria-labelledby="home-title">
         <div class="container hero-grid">
 
             <div class="hero-content">
-                <h1 class="hero-title">Bonjour, moi c’est <span class="text-accent">Ivan Tonfack</span></h1>
+                <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Systèmes · Infrastructure · Automatisation</p>
+                <h1 class="hero-title" id="home-title">Je conçois des infrastructures <span class="text-accent">fiables et sécurisées.</span></h1>
                 <p class="hero-subtitle">
-                    Administrateur Systèmes – Alternance à la Société du Canal de Provence (SCP)
+                    Je suis Ivan Tonfack, administrateur systèmes en alternance à la Société du Canal de Provence.
+                    J’aime transformer les défis techniques en solutions concrètes, documentées et durables.
                 </p>
 
-                <div class="hero-buttons mt-3">
-                    <a href="#" class="btn btn-primary">Télécharger mon CV</a>
-                    <a href="projects.html" class="btn btn-ghost">Voir mes projets</a>
+                <div class="hero-buttons">
+                    <a href="cv.html" class="btn btn-primary">Voir et télécharger mon CV</a>
+                    <a href="projects.html" class="btn btn-ghost">Découvrir mes projets <span aria-hidden="true">↗</span></a>
                 </div>
+                <p class="hero-location"><span aria-hidden="true">⌖</span> Aix-en-Provence, France <span class="hero-separator">·</span> Alternance chez SCP</p>
             </div>
 
             <div class="hero-photo">
                 <img src="assets/img/portraits/ivan.jpeg" alt="Photo de Ivan Tonfack">
+                <div class="hero-photo-note"><span class="status-dot" aria-hidden="true"></span><span><strong>Administrateur systèmes</strong><small>Infrastructure & cybersécurité</small></span></div>
             </div>
 
         </div>
@@ -66,31 +77,61 @@
     <!-- ===========================
          SECTION APERÇU
     ============================ -->
-    <section class="section">
+    <section class="section home-stats" aria-labelledby="stats-title">
         <div class="container">
-            <h2 class="section-title">Aperçu</h2>
-            <p class="section-subtitle">Quelques chiffres clés sur mon parcours et mes projets</p>
+            <p class="eyebrow">EN QUELQUES CHIFFRES</p>
+            <h2 class="section-title" id="stats-title">Du concret, pas seulement des idées.</h2>
+            <p class="section-subtitle">Des projets documentés et des outils conçus pour résoudre de vrais besoins d’infrastructure.</p>
 
             <div class="stats-grid">
 
-                <div class="section-card">
+                <div class="section-card stat-card">
+                    <span class="stat-label">RÉALISATIONS</span>
                     <h3 class="code-text" id="projects-count">+0</h3>
                     <p>Projets documentés</p>
                 </div>
 
-                <div class="section-card">
+                <div class="section-card stat-card">
+                    <span class="stat-label">COMMUNAUTÉ</span>
                     <h3 class="code-text" id="linkedin-count">+0</h3>
                     <p>Impressions LinkedIn</p>
                 </div>
 
-                <div class="section-card">
-                <h3 class="code-text" id="scripts-count">+0</h3>
-                <p>Scripts PowerShell</p>
+                <div class="section-card stat-card">
+                    <span class="stat-label">AUTOMATISATION</span>
+                    <h3 class="code-text" id="scripts-count">+0</h3>
+                    <p>Scripts & outils partagés</p>
+                    <a href="scripts.html" class="stat-link">Explorer les scripts <span aria-hidden="true">→</span></a>
+                </div>
+            </div>
+        </div>
+    </section>
 
-                <a href="scripts.html" class="btn btn-primary btn-full">Voir tous les scripts</a>
-                 </div>
+    <section class="section expertise-section" id="expertises" aria-labelledby="expertise-title">
+        <div class="container">
+            <p class="eyebrow">CE QUE JE FAIS</p>
+            <h2 class="section-title" id="expertise-title">Des systèmes solides, de la conception à l’exploitation.</h2>
+            <p class="section-subtitle">Une approche pragmatique : automatiser quand c’est utile, sécuriser par défaut et documenter pour durer.</p>
 
-
+            <div class="expertise-grid">
+                <article class="section-card expertise-card">
+                    <span class="expertise-index">01 / INFRASTRUCTURE</span>
+                    <h3>Administrer & fiabiliser</h3>
+                    <p>Windows Server, Active Directory, virtualisation et services réseau pensés pour la disponibilité au quotidien.</p>
+                    <a href="experience.html" class="text-link">Mon expérience <span aria-hidden="true">→</span></a>
+                </article>
+                <article class="section-card expertise-card">
+                    <span class="expertise-index">02 / CYBERSÉCURITÉ</span>
+                    <h3>Protéger & superviser</h3>
+                    <p>Durcissement, gestion des identités, supervision et visibilité pour réduire les risques et mieux réagir.</p>
+                    <a href="skills.html" class="text-link">Mes compétences <span aria-hidden="true">→</span></a>
+                </article>
+                <article class="section-card expertise-card">
+                    <span class="expertise-index">03 / AUTOMATISATION</span>
+                    <h3>Simplifier & accélérer</h3>
+                    <p>PowerShell, Ansible et conteneurs pour fiabiliser les tâches répétitives et rendre les opérations reproductibles.</p>
+                    <a href="scripts.html" class="text-link">Voir mes scripts <span aria-hidden="true">→</span></a>
+                </article>
             </div>
         </div>
     </section>
@@ -98,10 +139,11 @@
     <!-- ===========================
          SECTION : DERNIERS PROJETS
     ============================ -->
-    <section class="section">
+    <section class="section featured-projects" aria-labelledby="featured-title">
         <div class="container">
-            <h2 class="section-title">Derniers projets</h2>
-            <p class="section-subtitle">Un aperçu de mes réalisations récentes</p>
+            <p class="eyebrow">SÉLECTION DE PROJETS</p>
+            <h2 class="section-title" id="featured-title">Des problèmes réels, des réponses techniques.</h2>
+            <p class="section-subtitle">Quelques réalisations autour de la sécurité, de la haute disponibilité et de l’automatisation.</p>
 
             <div id="latest-projects" class="projects-grid"></div>
 
@@ -111,12 +153,26 @@
         </div>
     </section>
 
+    <section class="section home-cta" aria-labelledby="cta-title">
+        <div class="container">
+            <div class="cta-panel">
+                <div>
+                    <p class="eyebrow">ON ÉCHANGE ?</p>
+                    <h2 id="cta-title">Un projet d’infrastructure en tête&nbsp;?</h2>
+                    <p>Je suis toujours partant pour discuter systèmes, automatisation et cybersécurité.</p>
+                </div>
+                <a href="contact.html" class="btn btn-primary">Me contacter <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+    </section>
+    </main>
+
     <!-- ===========================
          FOOTER
     ============================ -->
     <footer class="section">
         <div class="container">
-            <p class="text-muted">© 2026 – Portfolio d’Ivan Tonfack. Tous droits réservés.</p>
+            <p class="text-muted">© 2026 Ivan Tonfack <span aria-hidden="true">·</span> Conçu avec soin, en France.</p>
         </div>
     </footer>
 

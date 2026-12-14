@@ -4,8 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact – Ivan Tonfack</title>
+    <meta name="description" content="Contactez Ivan Tonfack pour une opportunité, une collaboration ou une question autour des systèmes, réseaux et infrastructures.">
+    <meta name="theme-color" content="#0d1117">
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <link rel="stylesheet" href="assets/css/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 
@@ -20,9 +21,9 @@
         <nav class="nav">
             <div class="logo">IVAN TONFACK</div>
 
-            <div class="nav-toggle" id="nav-toggle">
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Ouvrir le menu" aria-controls="nav-links" aria-expanded="false">
                 <span></span><span></span><span></span>
-            </div>
+            </button>
 
             <ul class="nav-links" id="nav-links">
                 <li><a href="index.html">Accueil</a></li>
@@ -57,25 +58,25 @@
                 <p>
                     <i class="bi bi-envelope-fill"></i>
                     <strong>Email :</strong><br>
-                    <span class="masked-link" data-url="mailto:ivantonfack53@gmail.com">
+                    <a href="mailto:ivantonfack53@gmail.com">
                         Me contacter par email
-                    </span>
+                    </a>
                 </p>
 
                 <p>
                     <i class="bi bi-linkedin"></i>
                     <strong>LinkedIn :</strong><br>
-                    <span class="masked-link" data-url="https://www.linkedin.com/in/ivan-tonfack-ngoune-5232b4245/">
+                    <a href="https://www.linkedin.com/in/ivan-tonfack-ngoune-5232b4245/" target="_blank" rel="noopener noreferrer">
                         Me suivre sur LinkedIn
-                    </span>
+                    </a>
                 </p>
 
                 <p>
                     <i class="bi bi-github"></i>
                     <strong>GitHub :</strong><br>
-                    <span class="masked-link" data-url="https://github.com/ngouneivan">
+                    <a href="https://github.com/ngouneivan" target="_blank" rel="noopener noreferrer">
                         Voir mon GitHub
-                    </span>
+                    </a>
                 </p>
 
                 <p>
@@ -101,16 +102,16 @@
             <div class="section-card contact-form">
                 <h3>Envoyer un message</h3>
 
-                <form action="#" method="POST">
+                <form id="contact-form">
 
                     <div class="form-group">
                         <label for="name">Nom</label>
-                        <input type="text" id="name" name="name" placeholder="Votre nom" required>
+                        <input type="text" id="name" name="name" placeholder="Votre nom" autocomplete="name" required>
                     </div>
 
                     <div class="form-group">
                         <label for="email">Adresse email</label>
-                        <input type="email" id="email" name="email" placeholder="Votre email" required>
+                        <input type="email" id="email" name="email" placeholder="Votre email" autocomplete="email" required>
                     </div>
 
                     <div class="form-group">
@@ -119,8 +120,8 @@
                     </div>
 
                     <button type="submit" class="btn btn-primary">Envoyer</button>
-
                 </form>
+                <p id="contact-status" class="form-status" role="status" aria-live="polite"></p>
             </div>
 
         </div>
@@ -134,16 +135,6 @@
 </footer>
 
 <script src="assets/js/main.js"></script>
-
-<!-- Activation des liens masqués -->
-<script>
-document.querySelectorAll(".masked-link").forEach(link => {
-    link.addEventListener("click", () => {
-        const url = link.getAttribute("data-url");
-        if (url) window.open(url, "_blank");
-    });
-});
-</script>
 
 </body>
 </html>

@@ -9,17 +9,85 @@ const navToggle = document.getElementById("nav-toggle");
 const navLinks = document.getElementById("nav-links");
 
 if (navToggle && navLinks) {
+    navToggle.setAttribute("aria-expanded", "false");
     navToggle.addEventListener("click", () => {
-        navToggle.classList.toggle("active");
-        navLinks.classList.toggle("open");
+        const isOpen = navToggle.classList.toggle("active");
+        navLinks.classList.toggle("open", isOpen);
+        navToggle.setAttribute("aria-expanded", String(isOpen));
+        navToggle.setAttribute("aria-label", isOpen ? "Fermer le menu" : "Ouvrir le menu");
     });
 
     navLinks.querySelectorAll("a").forEach(link => {
         link.addEventListener("click", () => {
             navToggle.classList.remove("active");
             navLinks.classList.remove("open");
+            navToggle.setAttribute("aria-expanded", "false");
+            navToggle.setAttribute("aria-label", "Ouvrir le menu");
         });
     });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && navLinks.classList.contains("open")) {
+            navToggle.classList.remove("active");
+            navLinks.classList.remove("open");
+            navToggle.setAttribute("aria-expanded", "false");
+            navToggle.setAttribute("aria-label", "Ouvrir le menu");
+            navToggle.focus();
+        }
+    });
+}
+
+/* ===========================
+   RACCOURCI D’ACCÈS AU CONTENU
+=========================== */
+const mainContent = document.querySelector("main, main + section, body > section, #scripts-container");
+if (mainContent) {
+    if (!mainContent.id) mainContent.id = "main-content";
+    mainContent.tabIndex = -1;
+    const skipLink = document.createElement("a");
+    skipLink.className = "skip-link";
+    skipLink.href = `#${mainContent.id}`;
+    skipLink.textContent = "Aller au contenu principal";
+    document.body.prepend(skipLink);
+}
+
+/* ===========================
+   THÈME CLAIR / SOMBRE
+=========================== */
+const nav = document.querySelector(".nav");
+if (nav) {
+    const themeButton = document.createElement("button");
+    themeButton.type = "button";
+    themeButton.className = "theme-toggle";
+    themeButton.setAttribute("aria-pressed", "false");
+
+    const setTheme = theme => {
+        document.documentElement.dataset.theme = theme;
+        const isLight = theme === "light";
+        themeButton.textContent = isLight ? "◐ Sombre" : "☀ Clair";
+        themeButton.setAttribute("aria-label", `Activer le thème ${isLight ? "sombre" : "clair"}`);
+        themeButton.setAttribute("aria-pressed", String(isLight));
+    };
+
+    let savedTheme = "dark";
+    try {
+        savedTheme = localStorage.getItem("portfolio-theme") || "dark";
+    } catch (error) {
+        console.warn("Le thème ne peut pas être mémorisé dans ce navigateur.", error);
+    }
+    setTheme(savedTheme === "light" ? "light" : "dark");
+
+    themeButton.addEventListener("click", () => {
+        const nextTheme = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+        setTheme(nextTheme);
+        try {
+            localStorage.setItem("portfolio-theme", nextTheme);
+        } catch (error) {
+            console.warn("Le thème ne peut pas être mémorisé dans ce navigateur.", error);
+        }
+    });
+
+    nav.append(themeButton);
 }
 
 
@@ -44,7 +112,9 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         const target = document.querySelector(this.getAttribute("href"));
         if (target) {
             e.preventDefault();
-            target.scrollIntoView({ behavior: "smooth" });
+            target.scrollIntoView({
+                behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+            });
         }
     });
 });
@@ -53,20 +123,19 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 /* ===========================
    IMPRESSIONS LINKEDIN (depuis JSON)
 =========================== */
-fetch("assets/data/projects.json")
-    .then(res => res.json())
-    .then(data => {
-        const total = data.projects.reduce((sum, p) => sum + (p.impressions || 0), 0);
-        const impressionsEl = document.getElementById("impressions-total");
-
-        if (impressionsEl) {
+const impressionsEl = document.getElementById("impressions-total");
+if (impressionsEl) {
+    fetch("assets/data/projects.json")
+        .then(res => {
+            if (!res.ok) throw new Error(`Chargement des projets impossible (${res.status})`);
+            return res.json();
+        })
+        .then(data => {
+            const total = data.projects.reduce((sum, p) => sum + (p.impressions || 0), 0);
             impressionsEl.textContent = "+" + total.toLocaleString("fr-FR");
-        }
-    })
-    .catch(() => {
-        const impressionsEl = document.getElementById("impressions-total");
-        if (impressionsEl) impressionsEl.textContent = "+0";
-    });
+        })
+        .catch(error => console.error("Erreur lors du chargement des impressions :", error));
+}
 
 
 /* ===========================
@@ -206,17 +275,6 @@ document.querySelectorAll(".card, .project-card, .section-card, .service-card, .
 
 
 /* ===========================
-   LIENS MASQUÉS ANTI-SPAM
-=========================== */
-document.querySelectorAll(".masked-link").forEach(el => {
-    el.addEventListener("click", () => {
-        const url = el.dataset.url;
-        window.open(url, "_blank");
-    });
-});
-
-
-/* ===========================
    ANIMATION GSAP — TIMELINE EXPÉRIENCE
 =========================== */
 document.addEventListener("DOMContentLoaded", () => {
@@ -224,7 +282,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const timeline = document.querySelector(".timeline");
     const items = document.querySelectorAll(".timeline-item");
 
-    if (!timeline || items.length === 0) return;
+    if (!timeline || items.length === 0 || !window.gsap) return;
 
     // Observer pour activer la ligne verticale
     const observer = new IntersectionObserver(entries => {
@@ -258,6 +316,7 @@ document.addEventListener("DOMContentLoaded", () => {
 document.addEventListener("DOMContentLoaded", () => {
 
     if (!document.querySelector(".contact-form")) return;
+    if (!window.gsap) return;
 
     const tl = gsap.timeline({
         defaults: { duration: 0.6, ease: "power2.out" }
@@ -294,34 +353,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 /* ===========================
-   ANIMATION GSAP — LIENS MASQUÉS
+   FORMULAIRE DE CONTACT (SANS BACKEND)
 =========================== */
-document.querySelectorAll(".masked-link").forEach(el => {
-    el.addEventListener("click", () => {
-        const url = el.dataset.url;
-
-        gsap.fromTo(el,
-            { scale: 1, opacity: 1 },
-            {
-                scale: 1.12,
-                opacity: 1,
-                duration: 0.18,
-                ease: "power2.out",
-                yoyo: true,
-                repeat: 1
-            }
-        );
-
-        setTimeout(() => {
-            window.open(url, "_blank");
-        }, 220);
+const contactForm = document.getElementById("contact-form");
+if (contactForm) {
+    contactForm.addEventListener("submit", event => {
+        event.preventDefault();
+        const values = new FormData(contactForm);
+        const subject = `Message du portfolio — ${values.get("name")}`;
+        const body = [
+            `Nom : ${values.get("name")}`,
+            `Email : ${values.get("email")}`,
+            "",
+            values.get("message")
+        ].join("\n");
+        const status = document.getElementById("contact-status");
+        if (status) {
+            status.textContent = "Ton application de messagerie va s’ouvrir avec le message prérempli. Il ne te restera qu’à l’envoyer.";
+        }
+        window.location.href = `mailto:ivantonfack53@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     });
-});
+}
 
-
-document.querySelectorAll(".masked-link").forEach(link => {
-    link.addEventListener("click", () => {
-        const url = link.getAttribute("data-url");
-        if (url) window.open(url, "_blank");
-    });
-});
+const cvPrintButton = document.getElementById("cv-print-button");
+cvPrintButton?.addEventListener("click", () => window.print());

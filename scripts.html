@@ -2,21 +2,47 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Scripts</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Scripts Bash, PowerShell et configuration pour l’administration systèmes, l’automatisation et le déploiement.">
+    <title>Scripts d’administration – Ivan Tonfack</title>
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
-
-<header>
-   <div class="scripts-header">
-    <h1 class="scripts-title">Scripts Bash, PowerShell & TXT</h1>
-    <div class="scripts-divider"></div>
-    <p class="scripts-subtitle">Automatisation, configuration, déploiement et administration système.</p>
+<body class="page">
+<header id="header">
+    <div class="container">
+        <nav class="nav">
+            <a class="logo" href="index.html">IVAN TONFACK</a>
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Ouvrir le menu" aria-controls="nav-links" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="projects.html">Projets</a></li>
+                <li><a href="scripts.html" class="active">Scripts</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
     </div>
 </header>
 
-<section id="scripts-container" class="grid"></section>
+<main class="section">
+    <div class="container">
+        <div class="scripts-header">
+            <h1 class="scripts-title">Scripts Bash, PowerShell & TXT</h1>
+            <div class="scripts-divider"></div>
+            <p class="scripts-subtitle">Automatisation, configuration, déploiement et administration système.</p>
+        </div>
+        <section id="scripts-container" class="grid" aria-label="Liste des scripts"></section>
+    </div>
+</main>
+
+<footer class="section">
+    <div class="container">
+        <p class="text-muted">© 2026 – Portfolio d’Ivan Tonfack. Tous droits réservés.</p>
+    </div>
+</footer>
 
 <script src="assets/js/scripts.js"></script>
+<script src="assets/js/main.js"></script>
 </body>
 </html>
