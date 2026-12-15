@@ -8,6 +8,19 @@
 const navToggle = document.getElementById("nav-toggle");
 const navLinks = document.getElementById("nav-links");
 
+if (navLinks && !navLinks.querySelector('a[href="blog.html"]')) {
+    const blogItem = document.createElement("li");
+    const blogLink = document.createElement("a");
+    blogLink.href = "blog.html";
+    blogLink.textContent = "Blog";
+    if (["blog.html", "blog-post.html"].includes(window.location.pathname.split("/").pop())) {
+        blogLink.classList.add("active");
+    }
+    blogItem.append(blogLink);
+    const contactItem = [...navLinks.children].find(item => item.querySelector('a[href="contact.html"]'));
+    navLinks.insertBefore(blogItem, contactItem || null);
+}
+
 if (navToggle && navLinks) {
     navToggle.setAttribute("aria-expanded", "false");
     navToggle.addEventListener("click", () => {
@@ -351,29 +364,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 
-
-/* ===========================
-   FORMULAIRE DE CONTACT (SANS BACKEND)
-=========================== */
-const contactForm = document.getElementById("contact-form");
-if (contactForm) {
-    contactForm.addEventListener("submit", event => {
-        event.preventDefault();
-        const values = new FormData(contactForm);
-        const subject = `Message du portfolio — ${values.get("name")}`;
-        const body = [
-            `Nom : ${values.get("name")}`,
-            `Email : ${values.get("email")}`,
-            "",
-            values.get("message")
-        ].join("\n");
-        const status = document.getElementById("contact-status");
-        if (status) {
-            status.textContent = "Ton application de messagerie va s’ouvrir avec le message prérempli. Il ne te restera qu’à l’envoyer.";
-        }
-        window.location.href = `mailto:ivantonfack53@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    });
-}
 
 const cvPrintButton = document.getElementById("cv-print-button");
 cvPrintButton?.addEventListener("click", () => window.print());

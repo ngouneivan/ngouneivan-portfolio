@@ -176,6 +176,29 @@
         </div>
     </section>
 
+    <section class="section it-news-section" id="actualites-it" aria-labelledby="it-news-title">
+        <div class="container">
+            <div class="it-news-heading">
+                <div>
+                    <p class="eyebrow">VEILLE AUTOMATISÉE · SOURCES VÉRIFIÉES</p>
+                    <h2 class="section-title" id="it-news-title">Actualités IT</h2>
+                    <p class="section-subtitle">Une sélection récente en cybersécurité, systèmes et cloud, résumée en français avec un lien vers chaque source.</p>
+                </div>
+                <div class="it-news-controls" aria-label="Commandes du carrousel">
+                    <button class="btn btn-ghost" id="it-news-previous" type="button" aria-label="Actualité précédente">←</button>
+                    <button class="btn btn-ghost" id="it-news-pause" type="button" aria-label="Mettre le défilement automatique en pause">Pause</button>
+                    <button class="btn btn-ghost" id="it-news-next" type="button" aria-label="Actualité suivante">→</button>
+                </div>
+            </div>
+            <p class="it-news-status" id="it-news-status" role="status" aria-live="polite">Chargement des actualités…</p>
+            <div class="it-news-carousel" id="it-news-carousel" role="region" aria-roledescription="carrousel" aria-label="Actualités IT" tabindex="0" hidden>
+                <div class="it-news-track" id="it-news-track" aria-live="off"></div>
+                <div class="it-news-dots" id="it-news-dots" aria-label="Choisir une actualité"></div>
+            </div>
+            <p class="it-news-disclaimer">Résumés générés automatiquement à partir de flux publics; consulte la source pour les détails. Les actualités expirent après 30 jours.</p>
+        </div>
+    </section>
+
     <section class="section home-cta" aria-labelledby="cta-title">
         <div class="container">
             <div class="cta-panel">
@@ -200,8 +223,11 @@
     </footer>
 
     <!-- Scripts -->
+    <script src="assets/js/portfolio-config.js"></script>
+    <script src="assets/js/portfolio-data.js"></script>
     <script src="assets/js/main.js"></script>
     <script src="assets/js/latest-projects.js"></script>
     <script src="assets/js/stats.js"></script>
+    <script src="assets/js/it-news.js"></script>
 </body>
 </html>

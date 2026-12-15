@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Article du blog technique d’Ivan Tonfack.">
+    <title>Article – Ivan Tonfack</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="page">
+<header id="header">
+    <div class="container">
+        <nav class="nav">
+            <a class="logo" href="index.html">IVAN TONFACK</a>
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Ouvrir le menu" aria-controls="nav-links" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="projects.html">Projets</a></li>
+                <li><a href="scripts.html">Scripts</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+<main class="section">
+    <article class="container blog-article" id="blog-article" aria-live="polite">
+        <p id="blog-status" class="form-status" role="status"></p>
+        <p id="blog-date" class="project-date"></p>
+        <h1 id="blog-title" class="section-title"></h1>
+        <p id="blog-excerpt" class="section-subtitle"></p>
+        <div id="blog-body" class="blog-body"></div>
+        <a class="btn btn-ghost mt-3" href="blog.html">← Toutes les actualités</a>
+    </article>
+</main>
+<footer class="section">
+    <div class="container"><p class="text-muted">© 2026 – Portfolio d’Ivan Tonfack.</p></div>
+</footer>
+<script src="assets/js/portfolio-config.js"></script>
+<script src="assets/js/portfolio-data.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/blog.js"></script>
+</body>
+</html>

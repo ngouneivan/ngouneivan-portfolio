@@ -10,7 +10,7 @@ function createElement(tag, className, text) {
 }
 
 function imageUrl(filename) {
-    return `assets/img/${String(filename).split("/").map(encodeURIComponent).join("/")}`;
+    return window.PortfolioData.imageUrl(filename);
 }
 
 function addSection(parent, title, content) {
@@ -266,14 +266,10 @@ if (!projectHeader || !projectContent) {
 } else if (!projectId) {
     showProjectState("Aucun projet n’a été sélectionné.");
 } else {
-    fetch("assets/data/projects.json")
-        .then(response => {
-            if (!response.ok) throw new Error(`Chargement des projets impossible (${response.status})`);
-            return response.json();
-        })
-        .then(data => {
-            if (!Array.isArray(data.projects)) throw new Error("Le fichier des projets n’a pas le format attendu.");
-            const project = data.projects.find(item => String(item.id) === projectId);
+    window.PortfolioData.load("project", "assets/data/projects.json")
+        .then(projects => {
+            if (!Array.isArray(projects)) throw new Error("Le format des projets n’est pas valide.");
+            const project = projects.find(item => String(item.id) === projectId);
             if (!project) {
                 showProjectState("Ce projet est introuvable.");
                 return;

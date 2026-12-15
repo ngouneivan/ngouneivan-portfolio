@@ -1,7 +1,6 @@
 const featuredProjectsContainer = document.getElementById("latest-projects");
 
 if (featuredProjectsContainer) {
-  const projectImagePath = image => `assets/img/${encodeURIComponent(image)}`;
   const githubUrl = value => {
     try {
       const url = new URL(value);
@@ -11,15 +10,10 @@ if (featuredProjectsContainer) {
     }
   };
 
-  fetch("assets/data/projects.json")
-    .then(response => {
-      if (!response.ok) throw new Error(`Chargement des projets impossible (${response.status})`);
-      return response.json();
-    })
-    .then(data => {
-      if (!Array.isArray(data.projects)) throw new Error("Le fichier des projets n’a pas le format attendu.");
-
-      const uniqueProjects = [...new Map(data.projects.map(project => [project.id, project])).values()];
+  window.PortfolioData.load("project", "assets/data/projects.json")
+    .then(projects => {
+      if (!Array.isArray(projects)) throw new Error("Le format des projets n’est pas valide.");
+      const uniqueProjects = [...new Map(projects.map(project => [project.id, project])).values()];
       const newestProjects = [...uniqueProjects].sort((a, b) => b.date.localeCompare(a.date));
       const featuredIds = (featuredProjectsContainer.dataset.featuredProjects || "")
         .split(",")
@@ -38,7 +32,7 @@ if (featuredProjectsContainer) {
 
         const image = document.createElement("img");
         image.className = "case-study-image";
-        image.src = projectImagePath(project.image || project.images?.[0] || "");
+        image.src = window.PortfolioData.imageUrl(project.image || project.images?.[0]);
         image.alt = `Aperçu du projet ${project.titre}`;
         image.loading = "lazy";
         image.decoding = "async";

@@ -1,0 +1,40 @@
+name: Synchroniser la veille Actualités IT
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: sync-it-news
+  cancel-in-progress: false
+
+jobs:
+  sync-news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Vérifier la configuration
+        env:
+          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+          IT_NEWS_SYNC_SECRET: ${{ secrets.IT_NEWS_SYNC_SECRET }}
+        run: |
+          if [[ -z "$SUPABASE_PROJECT_REF" || -z "$IT_NEWS_SYNC_SECRET" ]]; then
+            echo "Configure SUPABASE_PROJECT_REF et IT_NEWS_SYNC_SECRET dans les secrets du dépôt."
+            exit 1
+          fi
+
+      - name: Récupérer et résumer les actualités
+        env:
+          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+          IT_NEWS_SYNC_SECRET: ${{ secrets.IT_NEWS_SYNC_SECRET }}
+        run: |
+          curl --fail-with-body --silent --show-error \
+            --retry 2 --retry-delay 5 --max-time 60 \
+            --request POST \
+            "https://${SUPABASE_PROJECT_REF}.supabase.co/functions/v1/sync-it-news" \
+            --header "content-type: application/json" \
+            --header "x-news-sync-secret: ${IT_NEWS_SYNC_SECRET}" \
+            --data '{}'

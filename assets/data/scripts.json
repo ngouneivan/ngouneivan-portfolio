@@ -5,7 +5,7 @@
       "nom": "Administration système",
       "categorie": "bash",
       "description": "Script Bash regroupant des commandes d’administration système.",
-      "fichier": "assets/SCRIPTS/scripts-bash/admin/admin.sh",
+      "fichier": "assets/SCRIPTS/scripts-bash/admin.sh",
       "type": "bash",
       "technologies": ["Bash", "Linux"]
     },
@@ -14,7 +14,7 @@
       "nom": "Configuration Apache",
       "categorie": "bash",
       "description": "Script Bash pour configurer et gérer un serveur Apache.",
-      "fichier": "assets/SCRIPTS/scripts-bash/apache/apache.sh",
+      "fichier": "assets/SCRIPTS/scripts-bash/apache",
       "type": "bash",
       "technologies": ["Bash", "Apache"]
     },
@@ -23,7 +23,7 @@
       "nom": "Configuration système",
       "categorie": "bash",
       "description": "Script Bash pour automatiser des configurations système.",
-      "fichier": "assets/SCRIPTS/scripts-bash/conf/conf.sh",
+      "fichier": "assets/SCRIPTS/scripts-bash/conf",
       "type": "bash",
       "technologies": ["Bash", "Linux"]
     },
@@ -32,7 +32,7 @@
       "nom": "Configuration DHCP",
       "categorie": "bash",
       "description": "Script Bash pour configurer un serveur DHCP.",
-      "fichier": "assets/SCRIPTS/scripts-bash/dhcp/dhcp.sh",
+      "fichier": "assets/SCRIPTS/scripts-bash/dhcp",
       "type": "bash",
       "technologies": ["Bash", "DHCP"]
     },
@@ -41,7 +41,7 @@
       "nom": "Scripts d’installation",
       "categorie": "bash",
       "description": "Script Bash pour automatiser l’installation de services.",
-      "fichier": "assets/SCRIPTS/scripts-bash/install/install.sh",
+      "fichier": "assets/SCRIPTS/scripts-bash/install",
       "type": "bash",
       "technologies": ["Bash", "Automatisation"]
     },
@@ -50,7 +50,7 @@
       "nom": "Scripts SSH",
       "categorie": "bash",
       "description": "Script Bash pour gérer SSH et l’accès distant.",
-      "fichier": "assets/SCRIPTS/scripts-bash/ssh/ssh.sh",
+      "fichier": "assets/SCRIPTS/scripts-bash/ssh",
       "type": "bash",
       "technologies": ["Bash", "SSH"]
     },
@@ -59,7 +59,7 @@
       "nom": "Gestion des utilisateurs",
       "categorie": "bash",
       "description": "Script Bash pour gérer les utilisateurs Linux.",
-      "fichier": "assets/SCRIPTS/scripts-bash/user/user.sh",
+      "fichier": "assets/SCRIPTS/scripts-bash/user",
       "type": "bash",
       "technologies": ["Bash", "Linux"]
     },
@@ -69,7 +69,7 @@
       "nom": "Déploiement VMs ADDS + DNS",
       "categorie": "powershell",
       "description": "Script PowerShell pour configurer des VMs avec ADDS, IP et DNS.",
-      "fichier": "assets/SCRIPTS/scripts-powershell/VMS-ADDS-IP-DNS-SUR-2-SERVEURS-DNS-OK-PING-OK.ps1",
+      "fichier": "assets/SCRIPTS/scripts-powershell/VMS-ADDS-IP-DNS-SUR-2-SERVEURS-DNS-OK-PING-OK-SRV-01-OK-DANS-DOMAINE-USER-DHCP-OK-DANS-DOMAINE-CLIENT-DOMAINE.ps1",
       "type": "powershell",
       "technologies": ["PowerShell", "Windows Server", "AD DS", "DNS"]
     },

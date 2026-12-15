@@ -26,23 +26,13 @@ function animateCount(element, value) {
 
 if (Object.values(homeStats).some(Boolean)) {
   Promise.all([
-    fetch("assets/data/projects.json").then(response => {
-      if (!response.ok) throw new Error(`Chargement des projets impossible (${response.status})`);
-      return response.json();
-    }),
-    fetch("assets/data/scripts.json").then(response => {
-      if (!response.ok) throw new Error(`Chargement des scripts impossible (${response.status})`);
-      return response.json();
-    })
+    window.PortfolioData.load("project", "assets/data/projects.json"),
+    window.PortfolioData.load("script", "assets/data/scripts.json")
   ])
-    .then(([projectData, scriptData]) => {
-      if (!Array.isArray(projectData.projects) || !Array.isArray(scriptData.scripts)) {
-        throw new Error("Les fichiers de données n’ont pas le format attendu.");
-      }
-
-      animateCount(homeStats.projects, projectData.projects.length);
-      animateCount(homeStats.scripts, scriptData.scripts.length);
-      animateCount(homeStats.repositories, projectData.projects.filter(project => project.lien).length);
+    .then(([projects, scripts]) => {
+      animateCount(homeStats.projects, projects.length);
+      animateCount(homeStats.scripts, scripts.length);
+      animateCount(homeStats.repositories, projects.filter(project => project.lien).length);
     })
     .catch(error => {
       console.error("Erreur lors du chargement des indicateurs :", error);

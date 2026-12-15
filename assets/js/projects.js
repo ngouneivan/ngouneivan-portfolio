@@ -3,12 +3,8 @@
    Chargement dynamique + glow + animations + sécurité
 ============================================================ */
 
-fetch("assets/data/projects.json")
-  .then(res => {
-    if (!res.ok) throw new Error(`Chargement des projets impossible (${res.status})`);
-    return res.json();
-  })
-  .then(data => {
+window.PortfolioData.load("project", "assets/data/projects.json")
+  .then(projects => {
     const container = document.getElementById("projects-grid");
     if (!container) return;
     const searchInput = document.getElementById("project-search");
@@ -19,9 +15,8 @@ fetch("assets/data/projects.json")
     /* ============================================
        1. Suppression des doublons (sécurité)
     ============================================ */
-    const uniques = Array.from(
-      new Map(data.projects.map(p => [p.id, p])).values()
-    );
+    if (!Array.isArray(projects)) throw new Error("Le format des projets n’est pas valide.");
+    const uniques = Array.from(new Map(projects.map(project => [project.id, project])).values());
 
     /* ============================================
        2. Tri par date DESC
@@ -32,7 +27,6 @@ fetch("assets/data/projects.json")
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
       .toLocaleLowerCase("fr");
-    const projectImagePath = filename => `assets/img/${String(filename).split("/").map(encodeURIComponent).join("/")}`;
     const categories = [...new Set(sorted.map(project => project.type).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
     categories.forEach(category => {
       const option = document.createElement("option");
@@ -50,7 +44,7 @@ fetch("assets/data/projects.json")
 
       const image = document.createElement("img");
       image.className = "project-image";
-      image.src = project.image ? projectImagePath(project.image) : "assets/img/default.jpg";
+      image.src = window.PortfolioData.imageUrl(project.image);
       image.alt = `Illustration du projet ${project.titre}`;
       image.loading = "lazy";
       image.decoding = "async";

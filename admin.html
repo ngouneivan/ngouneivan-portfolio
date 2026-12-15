@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Espace privé de gestion du portfolio d’Ivan Tonfack.">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Administration – Portfolio Ivan Tonfack</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="page">
+<header id="header">
+    <div class="container">
+        <nav class="nav">
+            <a class="logo" href="index.html">IVAN TONFACK</a>
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Ouvrir le menu" aria-controls="nav-links" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Retour au site</a></li>
+                <li><a href="blog.html">Blog</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="section">
+    <div class="container admin-container">
+        <p class="eyebrow">ESPACE PRIVÉ</p>
+        <h1 class="section-title">Administration du portfolio</h1>
+        <p id="admin-status" class="form-status" role="status" aria-live="polite"></p>
+
+        <section id="admin-login" class="section-card admin-panel">
+            <h2>Connexion administrateur</h2>
+            <p>Les inscriptions publiques sont désactivées. Utilise le compte qui t’a été attribué dans Supabase.</p>
+            <form id="admin-login-form">
+                <label for="admin-email">Adresse email</label>
+                <input id="admin-email" type="email" autocomplete="username" required>
+                <label for="admin-password">Mot de passe</label>
+                <input id="admin-password" type="password" autocomplete="current-password" required>
+                <button class="btn btn-primary mt-3" type="submit">Se connecter</button>
+            </form>
+        </section>
+
+        <section id="admin-dashboard" hidden>
+            <div class="admin-toolbar">
+                <h2>Contenus</h2>
+                <button id="admin-logout" class="btn btn-ghost" type="button">Se déconnecter</button>
+            </div>
+
+            <section class="section-card admin-panel">
+                <div class="admin-content-toolbar">
+                    <label for="admin-kind">Type de contenu</label>
+                    <select id="admin-kind">
+                        <option value="project">Projets</option>
+                        <option value="script">Scripts</option>
+                        <option value="post">Articles du blog</option>
+                    </select>
+                    <button id="admin-new" class="btn btn-ghost" type="button">Nouveau contenu</button>
+                    <button id="admin-import" class="btn btn-ghost" type="button">Importer mes projets et scripts actuels</button>
+                </div>
+                <div class="admin-workspace">
+                    <div>
+                        <h3>Contenus existants</h3>
+                        <div id="admin-record-list" class="admin-record-list"></div>
+                    </div>
+                    <form id="admin-editor" class="admin-editor">
+                        <label for="record-slug">Identifiant (slug)</label>
+                        <input id="record-slug" pattern="[a-z0-9][a-z0-9-]*" required>
+                        <label for="record-title">Titre</label>
+                        <input id="record-title" required maxlength="180">
+                        <label for="record-payload">Contenu JSON</label>
+                        <textarea id="record-payload" rows="18" spellcheck="false" required></textarea>
+                        <div id="admin-image-tools" class="admin-image-tools">
+                            <label for="record-image">Image de couverture (JPEG, PNG ou WebP, max. 5 Mo)</label>
+                            <input id="record-image" type="file" accept="image/jpeg,image/png,image/webp">
+                            <button id="admin-upload-image" class="btn btn-ghost" type="button">Téléverser l’image</button>
+                        </div>
+                        <label class="admin-checkbox" for="record-published">
+                            <input id="record-published" type="checkbox" checked>
+                            Publier sur le site
+                        </label>
+                        <label for="record-order">Ordre d’affichage</label>
+                        <input id="record-order" type="number" value="0">
+                        <div class="admin-editor-actions">
+                            <button class="btn btn-primary" type="submit">Enregistrer</button>
+                            <button id="admin-delete" class="btn btn-ghost" type="button" hidden>Supprimer</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <section class="section-card admin-panel">
+                <div class="admin-toolbar">
+                    <div>
+                        <h2>Messages reçus</h2>
+                        <p>Les messages restent privés et ne sont visibles que par l’administrateur.</p>
+                    </div>
+                    <button id="admin-refresh-messages" class="btn btn-ghost" type="button">Actualiser</button>
+                </div>
+                <div id="admin-messages" class="admin-messages"></div>
+            </section>
+        </section>
+    </div>
+</main>
+
+<footer class="section">
+    <div class="container"><p class="text-muted">© 2026 – Portfolio d’Ivan Tonfack.</p></div>
+</footer>
+
+<script src="assets/js/portfolio-config.js"></script>
+<script src="assets/js/portfolio-data.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>

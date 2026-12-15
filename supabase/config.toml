@@ -1,0 +1,5 @@
+[functions.send-contact]
+verify_jwt = false
+
+[functions.sync-it-news]
+verify_jwt = false
