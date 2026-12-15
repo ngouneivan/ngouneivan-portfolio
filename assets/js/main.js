@@ -367,3 +367,39 @@ document.addEventListener("DOMContentLoaded", () => {
 
 const cvPrintButton = document.getElementById("cv-print-button");
 cvPrintButton?.addEventListener("click", () => window.print());
+
+const copyrightLine = document.querySelector("footer .text-muted");
+if (copyrightLine && !copyrightLine.querySelector(".copyright-attribution")) {
+    const attribution = document.createElement("span");
+    attribution.className = "copyright-attribution";
+    attribution.textContent = "Textes et réalisations originaux protégés; réutilisation selon les exceptions légales ou avec autorisation.";
+    copyrightLine.append(attribution);
+}
+
+const portfolioConfig = window.PORTFOLIO_CONFIG;
+const pageSegments = window.location.pathname.split("/").filter(Boolean);
+const pagePath = window.location.pathname.endsWith("/")
+    ? "index.html"
+    : pageSegments[pageSegments.length - 1];
+const trackablePortfolioPages = new Set([
+    "index.html", "about.html", "skills.html", "projects.html",
+    "project.html", "project-details.html", "experience.html",
+    "scripts.html", "script-details.html", "contact.html",
+    "blog.html", "blog-post.html", "cv.html"
+]);
+const respectsDoNotTrack = navigator.doNotTrack === "1" || navigator.globalPrivacyControl === true;
+if (portfolioConfig?.supabaseUrl && portfolioConfig.supabaseAnonKey
+    && window.location.hostname === "ngouneivan.github.io"
+    && trackablePortfolioPages.has(pagePath)
+    && !respectsDoNotTrack) {
+    fetch(`${portfolioConfig.supabaseUrl.replace(/\/$/, "")}/functions/v1/record-page-view`, {
+        method: "POST",
+        headers: {
+            "apikey": portfolioConfig.supabaseAnonKey,
+            "authorization": `Bearer ${portfolioConfig.supabaseAnonKey}`,
+            "content-type": "application/json"
+        },
+        body: JSON.stringify({ page: pagePath }),
+        keepalive: true
+    }).catch(error => console.warn("Les statistiques de fréquentation n’ont pas pu être mises à jour.", error));
+}

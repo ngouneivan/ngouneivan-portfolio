@@ -216,6 +216,62 @@ revoke all on public.it_news from public, anon, authenticated;
 grant select on public.it_news to anon, authenticated;
 grant all on public.it_news to service_role;
 
+create table if not exists public.portfolio_page_views (
+    view_date date not null default ((now() at time zone 'utc')::date),
+    page_path text not null check (page_path in (
+        'index.html', 'about.html', 'skills.html', 'projects.html',
+        'project.html', 'project-details.html', 'experience.html',
+        'scripts.html', 'script-details.html', 'contact.html',
+        'blog.html', 'blog-post.html', 'cv.html'
+    )),
+    view_count bigint not null default 1 check (view_count > 0),
+    primary key (view_date, page_path)
+);
+
+alter table public.portfolio_page_views enable row level security;
+
+drop policy if exists "Portfolio admins can read page view totals" on public.portfolio_page_views;
+create policy "Portfolio admins can read page view totals"
+    on public.portfolio_page_views
+    for select
+    to authenticated
+    using ((select public.is_portfolio_admin()));
+
+revoke all on public.portfolio_page_views from public, anon, authenticated;
+grant select on public.portfolio_page_views to authenticated;
+grant all on public.portfolio_page_views to service_role;
+
+create or replace function public.record_portfolio_page_view(p_page_path text)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+    today_utc date := (now() at time zone 'utc')::date;
+begin
+    if p_page_path is null or p_page_path not in (
+        'index.html', 'about.html', 'skills.html', 'projects.html',
+        'project.html', 'project-details.html', 'experience.html',
+        'scripts.html', 'script-details.html', 'contact.html',
+        'blog.html', 'blog-post.html', 'cv.html'
+    ) then
+        raise exception 'Invalid portfolio page path';
+    end if;
+
+    insert into public.portfolio_page_views (view_date, page_path, view_count)
+    values (today_utc, p_page_path, 1)
+    on conflict (view_date, page_path) do update
+        set view_count = public.portfolio_page_views.view_count + 1;
+
+    delete from public.portfolio_page_views
+    where view_date < today_utc - 365;
+end;
+$$;
+
+revoke all on function public.record_portfolio_page_view(text) from public, anon, authenticated;
+grant execute on function public.record_portfolio_page_view(text) to service_role;
+
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values (
     'portfolio-media',

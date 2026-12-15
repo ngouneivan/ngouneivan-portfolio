@@ -9,7 +9,7 @@ de la fonction d’envoi de courriels.
 1. Ouvre le projet Supabase concerné et vérifie que c’est bien le bon projet.
 2. Va dans **SQL Editor**, crée une nouvelle requête.
 3. Copie tout le contenu de `01_setup_portfolio.sql`, puis exécute-le.
-4. Vérifie que le résultat liste les cinq tables, dont `it_news`, et le bucket `portfolio-media`.
+4. Vérifie que le résultat liste les six tables, dont `it_news` et `portfolio_page_views`, ainsi que le bucket `portfolio-media`.
 
 Le script est réexécutable : il ne supprime ni ne vide de table ou de bucket. Il
 crée les tables du portfolio, applique les politiques RLS, configure les
@@ -88,3 +88,19 @@ Gemini dans le frontend ou dans un fichier versionné.
 Ne mets aucune clé serveur dans un fichier frontend, dans un fichier versionné
 ou dans une conversation. Les contenus importés restent dans Supabase; le script
 SQL ne modifie pas les fichiers JSON du portfolio.
+
+## Activer les statistiques de fréquentation
+
+La table `portfolio_page_views` est créée par `01_setup_portfolio.sql`. Le compteur
+ne conserve que le nom de la page, la date UTC et le total agrégé; il n’enregistre
+ni identité, ni cookie, ni IP ou historique individuel. Les données de plus de
+365 jours sont purgées au prochain comptage. Les statistiques sont visibles
+uniquement dans l’espace admin et représentent des vues de pages, pas un nombre
+garanti de personnes uniques.
+
+1. Réexécuter `01_setup_portfolio.sql` pour ajouter la table et ses règles RLS.
+2. Déployer la fonction depuis la racine du dépôt :
+   `npx --yes supabase@latest functions deploy record-page-view --project-ref TON_PROJECT_REF`.
+3. Après la publication du site, consulter **Administration du portfolio** pour
+   voir les totaux des 30 derniers jours. La collecte respecte les signaux
+   Do Not Track et ne s’exécute que sur le domaine GitHub Pages configuré.

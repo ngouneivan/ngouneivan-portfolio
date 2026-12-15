@@ -15,6 +15,9 @@ const importButton = document.getElementById("admin-import");
 const imageTools = document.getElementById("admin-image-tools");
 const imageInput = document.getElementById("record-image");
 const messagesContainer = document.getElementById("admin-messages");
+const analyticsStatus = document.getElementById("admin-analytics-status");
+const analyticsSummary = document.getElementById("admin-analytics-summary");
+const analyticsPages = document.getElementById("admin-analytics-pages");
 let supabase;
 let records = [];
 let selectedRecordId = null;
@@ -215,6 +218,107 @@ async function loadMessages() {
     });
 }
 
+function renderAnalytics(rows, today) {
+    const totalViews = rows.reduce((total, row) => total + Number(row.view_count), 0);
+    const todayViews = rows
+        .filter(row => row.view_date === today)
+        .reduce((total, row) => total + Number(row.view_count), 0);
+
+    analyticsSummary.replaceChildren();
+    [
+        ["Pages vues (30 jours)", totalViews],
+        ["Pages vues aujourd’hui (UTC)", todayViews]
+    ].forEach(([label, count]) => {
+        const card = document.createElement("article");
+        card.className = "admin-analytics-card";
+        const heading = document.createElement("h3");
+        heading.textContent = label;
+        const value = document.createElement("p");
+        value.textContent = Number(count).toLocaleString("fr-FR");
+        card.append(heading, value);
+        analyticsSummary.append(card);
+    });
+
+    const pageTotals = new Map();
+    rows.forEach(row => {
+        pageTotals.set(row.page_path, (pageTotals.get(row.page_path) || 0) + Number(row.view_count));
+    });
+    const sortedPages = [...pageTotals.entries()].sort((left, right) => right[1] - left[1]).slice(0, 10);
+    analyticsPages.replaceChildren();
+    if (!sortedPages.length) {
+        const empty = document.createElement("p");
+        empty.className = "text-muted";
+        empty.textContent = "Aucune page vue enregistrée sur cette période.";
+        analyticsPages.append(empty);
+        return;
+    }
+
+    const pageLabels = {
+        "index.html": "Accueil",
+        "about.html": "À propos",
+        "skills.html": "Compétences",
+        "projects.html": "Projets",
+        "project.html": "Projet",
+        "project-details.html": "Étude de cas",
+        "experience.html": "Expérience",
+        "scripts.html": "Scripts",
+        "script-details.html": "Détail d’un script",
+        "contact.html": "Contact",
+        "blog.html": "Blog",
+        "blog-post.html": "Article du blog",
+        "cv.html": "CV"
+    };
+    const table = document.createElement("table");
+    table.className = "admin-analytics-table";
+    const caption = document.createElement("caption");
+    caption.textContent = "Pages les plus consultées sur les 30 derniers jours";
+    const head = document.createElement("thead");
+    const headerRow = document.createElement("tr");
+    ["Page", "Pages vues"].forEach(label => {
+        const cell = document.createElement("th");
+        cell.scope = "col";
+        cell.textContent = label;
+        headerRow.append(cell);
+    });
+    head.append(headerRow);
+    const body = document.createElement("tbody");
+    sortedPages.forEach(([pagePath, count]) => {
+        const row = document.createElement("tr");
+        const pageCell = document.createElement("th");
+        pageCell.scope = "row";
+        pageCell.textContent = pageLabels[pagePath] || pagePath;
+        const countCell = document.createElement("td");
+        countCell.textContent = count.toLocaleString("fr-FR");
+        row.append(pageCell, countCell);
+        body.append(row);
+    });
+    table.append(caption, head, body);
+    analyticsPages.append(table);
+}
+
+async function loadAnalytics() {
+    const today = new Date().toISOString().slice(0, 10);
+    const firstDay = new Date(Date.now() - 29 * 24 * 60 * 60 * 1000)
+        .toISOString()
+        .slice(0, 10);
+    const { data, error } = await supabase
+        .from("portfolio_page_views")
+        .select("view_date, page_path, view_count")
+        .gte("view_date", firstDay)
+        .lte("view_date", today)
+        .order("view_date", { ascending: false })
+        .limit(500);
+
+    if (error?.code === "PGRST205") {
+        throw new Error("Les statistiques ne sont pas encore configurées. Réexécute le script SQL de configuration mis à jour.");
+    }
+    if (error) throw new Error(`Chargement des statistiques impossible : ${error.message}`);
+
+    renderAnalytics(data || [], today);
+    analyticsStatus.classList.remove("is-error");
+    analyticsStatus.textContent = "Données agrégées par jour, en UTC.";
+}
+
 async function importLegacyContent() {
     if (records.length) throw new Error("L’import initial est désactivé : la base contient déjà du contenu.");
 
@@ -272,6 +376,13 @@ async function authorizeAdmin() {
     loginPanel.hidden = true;
     dashboard.hidden = false;
     await Promise.all([loadRecords(), loadMessages()]);
+    try {
+        await loadAnalytics();
+    } catch (error) {
+        console.error("Erreur lors du chargement des statistiques :", error);
+        analyticsStatus.textContent = error.message;
+        analyticsStatus.classList.add("is-error");
+    }
 }
 
 if (!window.PortfolioData?.isConfigured()) {
@@ -458,5 +569,19 @@ document.getElementById("admin-refresh-messages").addEventListener("click", asyn
         setAdminStatus("Messages actualisés.");
     } catch (error) {
         setAdminStatus(error.message, true);
+    }
+});
+
+document.getElementById("admin-refresh-analytics").addEventListener("click", async event => {
+    const button = event.currentTarget;
+    button.disabled = true;
+    try {
+        await loadAnalytics();
+    } catch (error) {
+        console.error("Erreur lors de l’actualisation des statistiques :", error);
+        analyticsStatus.textContent = error.message;
+        analyticsStatus.classList.add("is-error");
+    } finally {
+        button.disabled = false;
     }
 });
