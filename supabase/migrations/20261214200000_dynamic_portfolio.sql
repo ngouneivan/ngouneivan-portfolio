@@ -105,10 +105,16 @@ create table if not exists public.contact_messages (
     email text not null,
     message text not null,
     delivery_status text not null default 'queued'
-        check (delivery_status in ('queued', 'sent', 'failed')),
+        check (delivery_status in ('queued', 'sent', 'failed', 'stored')),
     read_at timestamptz,
     created_at timestamptz not null default now()
 );
+
+alter table public.contact_messages
+    drop constraint if exists contact_messages_delivery_status_check;
+alter table public.contact_messages
+    add constraint contact_messages_delivery_status_check
+    check (delivery_status in ('queued', 'sent', 'failed', 'stored'));
 
 create index if not exists contact_messages_created_at on public.contact_messages (created_at desc);
 alter table public.contact_messages enable row level security;

@@ -24,7 +24,7 @@ Ce site présente mes compétences, mes projets, mes expériences, ainsi que mes
 - Tableau admin de fréquentation avec vues agrégées par page et par jour, sans identifiant individuel.
 - Blog alimenté par les articles publiés depuis l’espace admin.
 - Carrousel « Actualités IT » : résumés automatiques en français depuis des flux RSS officiels, avec source et date.
-- Formulaire de contact avec repli vers un email prérempli; l’envoi backend s’active après configuration Resend.
+- Formulaire de contact pouvant enregistrer les messages dans l’espace privé Supabase; en attendant sa configuration, il ouvre un email prérempli.
 - Bascule thème clair/sombre mémorisée dans le navigateur.
 - CV imprimable depuis `cv.html` : utiliser « Imprimer / enregistrer en PDF » puis choisir l’enregistrement au format PDF.
 
@@ -38,9 +38,9 @@ Le site reste hébergé sur GitHub Pages et utilise Supabase pour les projets, s
 4. Les projets et scripts existants ont été importés dans `portfolio_content`; ne relancer l’import initial que sur une base vide.
 5. Pour activer les résumés automatiques, déployer `supabase/functions/sync-it-news`, ajouter les secrets Supabase et GitHub Actions décrits dans [`supabase/sql-editor/README.md`](./supabase/sql-editor/README.md), puis lancer le workflow une première fois. Il se répète ensuite chaque jour; les nouvelles expirent après 30 jours.
 6. Pour les statistiques de fréquentation, réexécuter le script SQL de configuration et déployer `supabase/functions/record-page-view`. Les données restent agrégées par page et par jour, puis sont purgées au prochain comptage après 365 jours; elles ne permettent pas d’identifier des personnes uniques.
-7. Pour l’envoi email, vérifier un domaine Resend, configurer les secrets de `send-contact`, déployer la fonction, puis passer `contactFunctionEnabled` à `true` dans `assets/js/portfolio-config.js`. Tant que ce n’est pas fait, le formulaire ouvre un email prérempli.
+7. Pour activer l’enregistrement direct des messages, configurer `SITE_ORIGIN` et `RATE_LIMIT_SALT` dans les secrets Supabase Edge Functions, déployer `send-contact`, puis passer `contactFunctionEnabled` à `true` dans `assets/js/portfolio-config.js`. Les messages seront lisibles dans l’espace admin; aucune notification email n’est envoyée.
 
-L’espace admin est réservé au propriétaire : aucune inscription publique ni compte visiteur n’est nécessaire. Les messages de contact sont privés et restent dans l’espace admin jusqu’à leur suppression. Les clés serveur Supabase, Resend et Gemini doivent rester dans les gestionnaires de secrets appropriés (Supabase Edge Functions ou GitHub Actions); elles ne doivent jamais être commitées ni transmises dans une conversation.
+L’espace admin est réservé au propriétaire : aucune inscription publique ni compte visiteur n’est nécessaire. Les messages de contact sont privés et restent dans l’espace admin jusqu’à leur suppression. Les clés serveur Supabase et Gemini doivent rester dans les gestionnaires de secrets appropriés (Supabase Edge Functions ou GitHub Actions); elles ne doivent jamais être commitées ni transmises dans une conversation.
 
 Le pied de page rappelle les droits d’auteur sur les textes et réalisations originaux. Comme tout contenu servi publiquement, le code et les médias du site peuvent techniquement être copiés; cette mention dissuasive n’est pas un mécanisme empêchant la copie.
 

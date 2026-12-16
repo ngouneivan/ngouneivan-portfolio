@@ -2,11 +2,12 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const supabaseUrl = Deno.env.get("SUPABASE_URL");
 const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-const resendApiKey = Deno.env.get("RESEND_API_KEY");
 const siteOrigin = Deno.env.get("SITE_ORIGIN")?.replace(/\/$/, "");
-const contactFrom = Deno.env.get("CONTACT_FROM");
-const contactTo = Deno.env.get("CONTACT_TO");
 const rateLimitSalt = Deno.env.get("RATE_LIMIT_SALT");
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+    return Boolean(value) && typeof value === "object" && !Array.isArray(value);
+}
 
 function jsonResponse(body: unknown, status: number, origin: string | null) {
     const headers = new Headers({ "content-type": "application/json; charset=utf-8" });
@@ -52,7 +53,7 @@ Deno.serve(async request => {
         return jsonResponse({ error: "Le message est trop volumineux." }, 413, origin);
     }
 
-    if (!supabaseUrl || !serviceRoleKey || !resendApiKey || !contactFrom || !contactTo
+    if (!supabaseUrl || !serviceRoleKey || !siteOrigin
         || !rateLimitSalt || rateLimitSalt.length < 32) {
         console.error("Configuration serveur incomplète pour le formulaire de contact.");
         return jsonResponse({ error: "Le formulaire n’est pas encore configuré." }, 503, origin);
@@ -60,14 +61,18 @@ Deno.serve(async request => {
 
     let payloadValue: unknown;
     try {
-        payloadValue = await request.json();
+        const body = await request.text();
+        if (body.length > 12000) {
+            return jsonResponse({ error: "Le message est trop volumineux." }, 413, origin);
+        }
+        payloadValue = JSON.parse(body);
     } catch {
         return jsonResponse({ error: "Requête invalide." }, 400, origin);
     }
-    if (!payloadValue || typeof payloadValue !== "object" || Array.isArray(payloadValue)) {
+    if (!isRecord(payloadValue)) {
         return jsonResponse({ error: "Requête invalide." }, 400, origin);
     }
-    const payload = payloadValue as Record<string, unknown>;
+    const payload = payloadValue;
 
     const name = typeof payload.name === "string" ? payload.name.trim() : "";
     const email = typeof payload.email === "string" ? payload.email.trim() : "";
@@ -97,43 +102,13 @@ Deno.serve(async request => {
     }
     if (!allowed) return jsonResponse({ error: "Trop de messages envoyés. Réessaie dans une heure." }, 429, origin);
 
-    const { data: savedMessage, error: saveError } = await supabase
+    const { error: saveError } = await supabase
         .from("contact_messages")
-        .insert({ name, email, message })
-        .select("id")
-        .single();
+        .insert({ name, email, message, delivery_status: "stored" });
     if (saveError) {
         console.error("Enregistrement du message impossible.");
         return jsonResponse({ error: "Le message n’a pas pu être enregistré. Réessaie plus tard." }, 503, origin);
     }
-
-    const emailResponse = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-            "authorization": `Bearer ${resendApiKey}`,
-            "content-type": "application/json"
-        },
-        body: JSON.stringify({
-            from: contactFrom,
-            to: [contactTo],
-            reply_to: email,
-            subject: `Message portfolio de ${name}`,
-            text: `Nom : ${name}\nEmail : ${email}\n\n${message}`
-        })
-    });
-
-    if (!emailResponse.ok) {
-        await supabase.from("contact_messages")
-            .update({ delivery_status: "failed" })
-            .eq("id", savedMessage.id);
-        console.error(`Envoi du message par email refusé (${emailResponse.status}).`);
-        return jsonResponse({ error: "Le message a été enregistré, mais l’email n’a pas pu être envoyé." }, 502, origin);
-    }
-
-    const { error: statusError } = await supabase.from("contact_messages")
-        .update({ delivery_status: "sent" })
-        .eq("id", savedMessage.id);
-    if (statusError) console.error("Email envoyé, mais le statut du message n’a pas pu être actualisé.");
 
     return jsonResponse({ success: true }, 200, origin);
 });

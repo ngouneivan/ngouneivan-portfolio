@@ -168,7 +168,13 @@ async function loadMessages() {
         date.className = "text-muted";
         date.textContent = new Date(message.created_at).toLocaleString("fr-FR");
         const delivery = document.createElement("p");
-        delivery.textContent = `Envoi email : ${message.delivery_status}`;
+        const deliveryLabels = {
+            stored: "Message enregistré dans la boîte privée Supabase (pas de notification email automatique)",
+            queued: "Message en attente",
+            sent: "Notification email envoyée",
+            failed: "Notification email non envoyée"
+        };
+        delivery.textContent = deliveryLabels[message.delivery_status] || "Statut de notification inconnu";
         const body = document.createElement("p");
         body.className = "admin-message-body";
         body.textContent = message.message;

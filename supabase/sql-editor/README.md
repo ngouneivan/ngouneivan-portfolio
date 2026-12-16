@@ -47,13 +47,12 @@ utilisable. Cela ne désactive pas la lecture publique du contenu publié du sit
 - Les URL de redirection Auth et les inscriptions publiques se configurent dans
   **Authentication**. Il n’existe pas de commande SQL Editor fiable pour régler
   le paramètre d’inscription du service Auth.
-- Le SQL ne déploie pas `send-contact` et ne peut pas définir les secrets Resend.
-  Déploie la fonction avec Supabase CLI et configure ses secrets dans le projet :
-  `RESEND_API_KEY`, `SITE_ORIGIN`, `CONTACT_FROM`, `CONTACT_TO` et
-  `RATE_LIMIT_SALT` (au moins 32 caractères aléatoires). Supabase fournit au
+- Le SQL ne déploie pas `send-contact` et ne peut pas définir ses secrets.
+  Configure `SITE_ORIGIN` et `RATE_LIMIT_SALT` (au moins 32 caractères
+  aléatoires) dans les secrets Edge Functions Supabase. Supabase fournit au
   runtime la configuration de projet nécessaire à `SUPABASE_URL` et
-  `SUPABASE_SERVICE_ROLE_KEY`.
-- Le compte Resend doit autoriser le domaine utilisé dans `CONTACT_FROM`.
+  `SUPABASE_SERVICE_ROLE_KEY`. La fonction range les messages dans la boîte
+  privée Supabase; elle n’envoie pas de notification email.
 
 ## Activer le carrousel Actualités IT
 

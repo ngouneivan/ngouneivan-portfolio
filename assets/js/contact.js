@@ -44,7 +44,7 @@ contactForm.addEventListener("submit", async event => {
         if (!response.ok) throw new Error(result.error || `Erreur d’envoi (${response.status}).`);
 
         contactForm.reset();
-        contactStatus.textContent = "Message envoyé. Merci, je te répondrai dès que possible.";
+        contactStatus.textContent = "Message transmis avec succès. Merci, je te répondrai dès que possible.";
     } catch (error) {
         console.error("Erreur lors de l’envoi du formulaire :", error);
         contactStatus.textContent = error.message || "Le message n’a pas pu être envoyé. Réessaie plus tard.";
