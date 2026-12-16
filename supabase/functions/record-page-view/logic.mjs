@@ -9,6 +9,7 @@ const TRACKED_PAGES = new Set([
     "scripts.html",
     "script-details.html",
     "contact.html",
+    "actualites.html",
     "blog.html",
     "blog-post.html",
     "cv.html"

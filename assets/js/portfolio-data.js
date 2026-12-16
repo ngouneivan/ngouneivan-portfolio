@@ -76,10 +76,11 @@ async function loadPortfolioCollection(kind, fallbackPath) {
     return collection;
 }
 
-async function loadITNews() {
+async function loadITNews(limit = 6) {
     const client = await getPublicPortfolioClient();
     if (!client) return [];
 
+    const safeLimit = Number.isSafeInteger(limit) ? Math.min(Math.max(limit, 1), 500) : 6;
     const now = new Date().toISOString();
     const { data, error } = await client
         .from("it_news")
@@ -87,7 +88,7 @@ async function loadITNews() {
         .gt("expires_at", now)
         .lte("published_at", now)
         .order("published_at", { ascending: false })
-        .limit(6);
+        .limit(safeLimit);
 
     if (error?.code === "PGRST205") {
         throw new Error("La table it_news manque encore dans Supabase. Réexécute le script SQL de configuration mis à jour.");

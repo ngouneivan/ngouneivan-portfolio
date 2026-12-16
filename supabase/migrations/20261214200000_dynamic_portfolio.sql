@@ -228,11 +228,22 @@ create table if not exists public.portfolio_page_views (
         'index.html', 'about.html', 'skills.html', 'projects.html',
         'project.html', 'project-details.html', 'experience.html',
         'scripts.html', 'script-details.html', 'contact.html',
-        'blog.html', 'blog-post.html', 'cv.html'
+        'actualites.html', 'blog.html', 'blog-post.html', 'cv.html'
     )),
     view_count bigint not null default 1 check (view_count > 0),
     primary key (view_date, page_path)
 );
+
+alter table public.portfolio_page_views
+    drop constraint if exists portfolio_page_views_page_path_check;
+alter table public.portfolio_page_views
+    add constraint portfolio_page_views_page_path_check
+    check (page_path in (
+        'index.html', 'about.html', 'skills.html', 'projects.html',
+        'project.html', 'project-details.html', 'experience.html',
+        'scripts.html', 'script-details.html', 'contact.html',
+        'actualites.html', 'blog.html', 'blog-post.html', 'cv.html'
+    ));
 
 alter table public.portfolio_page_views enable row level security;
 
@@ -260,7 +271,7 @@ begin
         'index.html', 'about.html', 'skills.html', 'projects.html',
         'project.html', 'project-details.html', 'experience.html',
         'scripts.html', 'script-details.html', 'contact.html',
-        'blog.html', 'blog-post.html', 'cv.html'
+        'actualites.html', 'blog.html', 'blog-post.html', 'cv.html'
     ) then
         raise exception 'Invalid portfolio page path';
     end if;

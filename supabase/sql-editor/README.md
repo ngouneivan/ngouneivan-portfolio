@@ -20,6 +20,8 @@ automatiquement une structure différente.
 
 Après l’ajout de la veille IT, réexécute `01_setup_portfolio.sql` pour créer la
 table `it_news`. Le script est idempotent et conserve les données importées.
+Après l’ajout de la page `actualites.html`, réexécute également ce script pour
+autoriser son comptage dans les statistiques.
 
 ## 2. Créer ton accès administrateur
 

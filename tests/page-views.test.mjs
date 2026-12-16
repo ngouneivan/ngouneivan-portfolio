@@ -5,6 +5,7 @@ import { isTrackablePagePath } from "../supabase/functions/record-page-view/logi
 test("allows only public portfolio page filenames", () => {
     assert.equal(isTrackablePagePath("index.html"), true);
     assert.equal(isTrackablePagePath("project-details.html"), true);
+    assert.equal(isTrackablePagePath("actualites.html"), true);
     assert.equal(isTrackablePagePath("admin.html"), false);
     assert.equal(isTrackablePagePath("privacy.html"), false);
 });

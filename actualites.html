@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Veille informatique et cybersécurité : actualités récentes du CERT-FR, de CISA et d’Ubuntu, avec recherche et filtres.">
+    <title>Actualités IT – Ivan Tonfack</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="page">
+<header id="header">
+    <div class="container">
+        <nav class="nav">
+            <a class="logo" href="index.html">IVAN TONFACK</a>
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Ouvrir le menu" aria-controls="nav-links" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="projects.html">Projets</a></li>
+                <li><a href="scripts.html">Scripts</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+<main class="section">
+    <div class="container">
+        <p class="eyebrow">VEILLE TECHNOLOGIQUE</p>
+        <h1 class="section-title">Actualités IT</h1>
+        <p class="section-subtitle">Recherche les informations récentes et filtre-les par catégorie.</p>
+        <div class="news-page-controls">
+            <div class="news-page-search">
+                <label for="it-news-search">Rechercher</label>
+                <input id="it-news-search" type="search" autocomplete="off" placeholder="Titre, résumé ou source">
+            </div>
+            <div class="news-page-category">
+                <label for="it-news-category">Catégorie</label>
+                <select id="it-news-category">
+                    <option value="">Toutes les catégories</option>
+                </select>
+            </div>
+            <button type="button" class="btn btn-ghost" id="it-news-clear">Effacer les filtres</button>
+        </div>
+        <p id="it-news-page-status" class="it-news-status" role="status" aria-live="polite">Chargement des actualités…</p>
+        <div id="it-news-page-grid" class="it-news-grid"></div>
+        <p class="it-news-disclaimer">Les articles proviennent de flux publics (CERT-FR, CISA et Ubuntu). Les résumés sont générés automatiquement; consulte la source pour les détails. Les articles expirent après 30 jours.</p>
+    </div>
+</main>
+<footer class="section">
+    <div class="container"><p class="text-muted">© 2026 – Portfolio d’Ivan Tonfack.</p></div>
+</footer>
+<script src="assets/js/portfolio-config.js"></script>
+<script src="assets/js/portfolio-data.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/news-page.js"></script>
+</body>
+</html>

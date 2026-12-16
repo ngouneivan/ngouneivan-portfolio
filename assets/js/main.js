@@ -8,17 +8,23 @@
 const navToggle = document.getElementById("nav-toggle");
 const navLinks = document.getElementById("nav-links");
 
-if (navLinks && !navLinks.querySelector('a[href="blog.html"]')) {
-    const blogItem = document.createElement("li");
-    const blogLink = document.createElement("a");
-    blogLink.href = "blog.html";
-    blogLink.textContent = "Blog";
-    if (["blog.html", "blog-post.html"].includes(window.location.pathname.split("/").pop())) {
-        blogLink.classList.add("active");
-    }
-    blogItem.append(blogLink);
-    const contactItem = [...navLinks.children].find(item => item.querySelector('a[href="contact.html"]'));
-    navLinks.insertBefore(blogItem, contactItem || null);
+if (navLinks) {
+    const currentPage = window.location.pathname.split("/").pop();
+    [
+        { href: "actualites.html", label: "Actualités", activePages: ["actualites.html"] },
+        { href: "blog.html", label: "Blog", activePages: ["blog.html", "blog-post.html"] }
+    ].forEach(({ href, label, activePages }) => {
+        if (navLinks.querySelector(`a[href="${href}"]`)) return;
+
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = href;
+        link.textContent = label;
+        if (activePages.includes(currentPage)) link.classList.add("active");
+        item.append(link);
+        const contactItem = [...navLinks.children].find(child => child.querySelector('a[href="contact.html"]'));
+        navLinks.insertBefore(item, contactItem || null);
+    });
 }
 
 if (navToggle && navLinks) {
@@ -384,7 +390,7 @@ const pagePath = window.location.pathname.endsWith("/")
 const trackablePortfolioPages = new Set([
     "index.html", "about.html", "skills.html", "projects.html",
     "project.html", "project-details.html", "experience.html",
-    "scripts.html", "script-details.html", "contact.html",
+    "scripts.html", "script-details.html", "contact.html", "actualites.html",
     "blog.html", "blog-post.html", "cv.html"
 ]);
 const respectsDoNotTrack = navigator.doNotTrack === "1" || navigator.globalPrivacyControl === true;

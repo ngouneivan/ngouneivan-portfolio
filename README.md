@@ -24,6 +24,7 @@ Ce site présente mes compétences, mes projets, mes expériences, ainsi que mes
 - Tableau admin de fréquentation avec vues agrégées par page et par jour, sans identifiant individuel.
 - Blog alimenté par les articles publiés depuis l’espace admin.
 - Carrousel « Actualités IT » : résumés automatiques en français depuis des flux RSS officiels, avec source et date.
+- Page « Actualités IT » avec recherche, filtres par catégorie et liens vers les sources; les contenus expirent après 30 jours.
 - Formulaire de contact pouvant enregistrer les messages dans l’espace privé Supabase; en attendant sa configuration, il ouvre un email prérempli.
 - Bascule thème clair/sombre mémorisée dans le navigateur.
 - CV imprimable depuis `cv.html` : utiliser « Imprimer / enregistrer en PDF » puis choisir l’enregistrement au format PDF.
